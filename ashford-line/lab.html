@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ashford Lab</title>
+<style>
+:root{--bg:#121414;--panel:#1a1d1d;--line:#2c3130;--txt:#cfd3cd;--dim:#80867f;--acc:#3fc1c9;--blue:#3fc1c9;--red:#e8742a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--txt);font:13px system-ui,sans-serif}
+canvas#c{position:fixed;left:0;top:0}
+#panel{position:fixed;right:0;top:0;bottom:0;width:280px;background:var(--panel);border-left:1px solid var(--line);overflow:auto;padding:12px 14px}
+h1{font-size:15px;margin:0 0 2px;letter-spacing:.08em}
+h2{font-size:11px;letter-spacing:.14em;color:var(--dim);margin:16px 0 6px;text-transform:uppercase}
+p.note{color:var(--dim);margin:0 0 6px;line-height:1.4}
+label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0}
+input[type=range]{width:130px}
+select{background:#101212;color:var(--txt);border:1px solid var(--line);padding:2px 4px;max-width:160px}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+.chk{display:inline-flex;gap:4px;align-items:center;margin:2px 8px 2px 0}
+button{background:#242928;color:var(--txt);border:1px solid #3a403f;padding:4px 10px;cursor:pointer}
+button:hover{border-color:var(--acc)}
+a{color:var(--acc)}
+</style></head><body>
+<canvas id="c"></canvas>
+<!-- the game script expects these elements; they stay hidden here -->
+<div hidden><div id="log"></div><button id="sndB"></button><button id="hideB"></button><button id="showUI"></button><button id="helpB"></button><div id="help"></div><div id="pts"></div><div id="sqTab"></div><div id="left"></div><div id="sqList"></div><div id="side"></div><button id="ovB"></button><div id="hint"></div><div id="banner"></div><div id="loading"></div><i id="sb0"></i><i id="sb1"></i><span id="clock"></span></div>
+<div id="panel">
+  <h1>ASHFORD LAB</h1>
+  <p class="note">Every sprite in the game's current look, drawn by the real game code. Drag to pan, wheel to zoom. For live behaviour tests open <a href="scenarios.html">scenarios.html</a>.</p>
+
+  <h2>Jump to</h2>
+  <div class="row jump"><button data-go="0">Classes</button><button data-go="1">States</button><button data-go="2">Corpses</button><button data-go="3">Weapons</button><button data-go="4">Vehicles</button><button data-go="5">Effects</button><button data-go="6">Building</button></div>
+
+  <h2>View</h2>
+  <label>Zoom <input id="zoom" type="range" min="0.4" max="3.4" step="0.05" value="2.4"><span id="zoomV"></span></label>
+  <label>Facing <input id="aim" type="range" min="-180" max="180" step="5" value="-90"><span id="aimV"></span></label>
+  <label>Team <select id="team"><option value="0">Kestrel (blue)</option><option value="1">Vanta (orange)</option></select></label>
+  <label>Classes row state <select id="state"></select></label>
+  <label>States row class <select id="role"></select></label>
+
+  <h2>Wounds</h2>
+  <div id="wounds"></div>
+  <label class="chk"><input id="band" type="checkbox"> Bandaged</label>
+  <label class="chk"><input id="lowhp" type="checkbox"> Low health</label>
+
+  <h2>Corpses &amp; craters</h2>
+  <div class="row"><button id="reroll">Re-roll corpses</button><button id="recrater">Re-roll craters</button></div>
+</div>
+<script>window.LAB=true;window.ASH_MAP="classic"</script>
+<script src="ashford.js"></script>
+<script>
+'use strict';
+(()=>{
+const $l=id=>document.getElementById(id);
+const STATES=['idle (low ready)','aiming','walking','reloading','throwing grenade','treating','dragging','medic dragging + pistol','blinded','down — can shoot','down — helpless','recovering'];
+const ROLES=['rifle','leader','medic','lmg','marks','at','shotgun','eng'];
+const PARTS=['head','torso','armL','armR','legL','legR'];
+const LEGS=[...Array(60)].map(()=>({lL:-rr(.12,.42),lL2:rr(-.3,.3),lR:rr(.12,.42),lR2:rr(-.3,.3),a1:rr(-1.2,1.2),a2:rr(-1.2,1.2),a3:rr(-1.4,1.4),a4:rr(-1.4,1.4)}));
+const L={zoom:2.4,aim:-90,team:0,state:'aiming',role:'rifle',wounds:{},band:false,lowhp:false};
+for(const s of STATES)$l('state').add(new Option(s,s));$l('state').value=L.state;
+for(const r of ROLES)$l('role').add(new Option(ROLE_NAME[r],r));
+for(const p of PARTS){const lb=document.createElement('label');lb.className='chk';lb.innerHTML=`<input type="checkbox" data-p="${p}"> ${PARTN[p]}`;$l('wounds').appendChild(lb)}
+$l('wounds').onchange=e=>{L.wounds[e.target.dataset.p]=e.target.checked};
+$l('band').onchange=e=>L.band=e.target.checked;$l('lowhp').onchange=e=>L.lowhp=e.target.checked;
+$l('zoom').oninput=e=>L.zoom=+e.target.value;$l('aim').oninput=e=>L.aim=+e.target.value;
+$l('team').onchange=e=>{L.team=+e.target.value;bakeCorpses()};$l('state').onchange=e=>L.state=e.target.value;$l('role').onchange=e=>L.role=e.target.value;
+
+function woundsFor(){const w=[];for(const p of PARTS)if(L.wounds[p])w.push({part:p,band:L.band,ox:.4,oy:-.3,r:1,a:.6});return w}
+function mock(role,state,x,y,slot=0,team=L.team){
+  const u={id:1+slot*7+role.length,team,role,x,y,f:0,aim:L.aim*Math.PI/180,wep:WEP[role==='leader'||role==='rifle'?'rifle':role==='at'||role==='medic'||role==='eng'?'smg':role],skin:SKIN[slot%SKIN.length],
+    wounds:woundsFor(),hp:L.lowhp?35:100,maxHp:100,moving:false,target:null,suppPt:null,atAim:0,panicT:0,panicKind:'',healT:0,blind:0,dragging:null,down:0,draggedBy:null,recoverT:0,recoverMax:1,reload:0,rockets:role==='at'?2:0,sq:{},alive:true,legs:LEGS[slot%60]};
+  switch(state){
+    case'aiming':u.target={x:x+100,y};break;case'walking':u.moving=true;break;case'throwing grenade':u.throwT=now-(now%1.4);u.throwKind='frag';break;
+    case'reloading':{u.target={x:x+100,y};u.reloadMax=2.4;const c=now%3.2;u.reload=c<2.4?2.4-c:0;break}
+    case'treating':u.healT=1;break;case'dragging':u.dragging={x:x-20,y};u.moving=true;break;case'blinded':u.blind=1;break;
+    case'medic dragging + pistol':{u.dragging={x:x-20,y};u.moving=true;u.wep=WEP.pistol;u.target={x:x+60,y};u.gunAng=u.aim+Math.sin(now*.8)*1.2;break}
+    case'down — can shoot':{u.down=1;u.wep=WEP.pistol;const tx=x+Math.cos(now*.8)*60,ty=y+Math.sin(now*.8)*60;u.target={x:tx,y:ty};u.gunAng=Math.atan2(ty-y,tx-x);break}
+    case'down — helpless':u.down=2;break;case'recovering':u.recoverT=4;u.recoverMax=10;break}
+  return u}
+
+// corpses and craters are baked into this page's own ground layer, the same way the game bakes them
+const decalCanvas=document.createElement('canvas');decalCanvas.width=1300;decalCanvas.height=1500;
+function bakeCorpses(){groundDX=decalCanvas.getContext('2d');groundDX.clearRect(0,0,1300,1500);
+  [['body',1],['body',2],['headless',3],['limbs',2],['gib',3]].forEach(([st,g],k)=>{const u=mock(L.role,'idle',140+k*110,560,k);u.wounds=[{part:'torso',band:false,ox:.3,oy:.2,r:1,a:.5},{part:'legL',band:k%2===0,ox:-.2,oy:.4,r:1.1,a:1}];bakeCorpse(u,g,0,st)})}
+bakeCorpses();$l('reroll').onclick=bakeCorpses;
+// craters on four ground materials
+const MAT=[[1,'asphalt road'],[5,'concrete'],[4,'grass'],[6,'dirt field']];
+function bakeCraters(){craters.length=0;MAT.forEach(([g],k)=>{const x=170+k*230,y=1230;for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++)ground[tileOf(x+dx*T,y+dy*T)]=g;crater(x,y,4.6);craters[craters.length-1].t0=-1e9;craters[craters.length-1].life=1e12})}
+bakeCraters();$l('recrater').onclick=bakeCraters;
+
+const ROWY=[150,320,560,760,960,1230,1430],view={x:480,y:150};let drag=null;
+document.querySelector('.jump').onclick=e=>{const b=e.target.closest('[data-go]');if(!b)return;view.y=ROWY[+b.dataset.go];view.x=480};
+cv.addEventListener('mousedown',e=>{drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y}});
+addEventListener('mousemove',e=>{if(drag){view.x=drag.vx-(e.clientX-drag.x)/L.zoom;view.y=drag.vy-(e.clientY-drag.y)/L.zoom}});
+addEventListener('mouseup',()=>drag=null);
+cv.addEventListener('wheel',e=>{L.zoom=clamp(L.zoom*Math.exp(-e.deltaY*.0015),.4,3.4);$l('zoom').value=L.zoom},{passive:false});
+
+const fz=()=>Math.max(.7,L.zoom);
+function label(t,x,y){ctx.fillStyle='rgba(220,224,216,.82)';ctx.font=`${13/fz()}px system-ui`;ctx.textAlign='center';ctx.fillText(t,x,y)}
+function heading(t,y){ctx.fillStyle='rgba(230,230,220,.72)';ctx.font=`bold ${16/fz()}px system-ui`;ctx.textAlign='left';ctx.fillText(t,60,y)}
+const KEYS=['rifle','smg','shotgun','lmg','marks','pistol'];
+const veh=(type,x,y,seats,team=L.team,o={})=>({type,x,y,seats,team,ang:0,turret:L.aim*Math.PI/180,alive:true,hp:100,maxhp:100,...o});
+const riders=t=>[0,1,2,3].map(k=>{const r=mock('rifle','aiming',0,0,k,t);r.aim=L.aim*Math.PI/180+k*1.4;return r});
+const smokeDemo={x:700,y:1100,f:0,t0:0,life:1e9,seed:3};
+let lastT=performance.now();
+function loop(t){const dt=Math.min(.05,(t-lastT)/1000);lastT=t;now+=dt;smokeDemo.t0=now-5;
+  const W2=innerWidth-280,H2=innerHeight,d=Math.min(2,devicePixelRatio||1);if(cv.width!==W2*d||cv.height!==H2*d){cv.width=W2*d;cv.height=H2*d;cv.style.width=W2+'px';cv.style.height=H2+'px'}
+  cam.z=L.zoom;cam.x=view.x;cam.y=view.y;
+  ctx.setTransform(d,0,0,d,0,0);ctx.fillStyle='#2b2a24';ctx.fillRect(0,0,W2,H2);
+  ctx.setTransform(d*L.zoom,0,0,d*L.zoom,d*(W2/2-view.x*L.zoom),d*(H2/2-view.y*L.zoom));
+  ctx.fillStyle='#4a4535';ctx.fillRect(40,60,1140,1480);
+  MAT.forEach(([g],k)=>{ctx.fillStyle=g===1?'#2a2b2c':g===5?'#4d4c47':g===4?'#3d4a2a':'#5a4d33';ctx.fillRect(170+k*230-80,1230-80,160,160)});
+  ctx.strokeStyle='rgba(20,18,14,.16)';ctx.lineWidth=1/L.zoom;ctx.beginPath();for(let x=40;x<=1180;x+=T){ctx.moveTo(x,60);ctx.lineTo(x,1360)}for(let y=60;y<=1360;y+=T){ctx.moveTo(40,y);ctx.lineTo(1180,y)}ctx.stroke();
+  ctx.drawImage(decalCanvas,0,0);for(const c of craters)ctx.drawImage(c.c,c.x-c.S/2,c.y-c.S/2,c.S,c.S);
+  heading('CLASSES — '+L.state,92);heading(ROLE_NAME[L.role]+' — every state',262);heading('CORPSES',512);heading('WEAPONS  (2× size)',712);heading('VEHICLES',912);heading('EFFECTS — grenades, smoke, C4, craters',1080);
+  ROLES.forEach((r,k)=>{const x=110+k*90,y=150;drawSoldier(mock(r,L.state,x,y,k));label(ROLE_NAME[r],x,y+34)});
+  STATES.forEach((s,k)=>{const x=110+(k%6)*150,y=k<6?320:440,u=mock(L.role,s,x,y,k+10);drawSoldier(u);label(s,x,y+40)});
+  ['shot','headshot','shotgun to head','lost limbs','torn apart'].forEach((s,k)=>label(s,140+k*110,610));
+  KEYS.forEach((kk,j)=>{const x=130+j*170;ctx.save();ctx.translate(x-20,760);ctx.scale(2,2);gunPrims(ctx,kk);ctx.restore();label(WEP[kk].n,x,800)});
+  [['jeep','truck',riders(L.team)],['medic','medevac',[]],['tank','tank',[]],['tank','enemy tank',[],1-L.team],['gun','gun truck',[]],['turret','MG nest',[]]].forEach(([ty,n,se,tm],k)=>{const x=120+k*170;drawVeh(veh(ty,x,960,se,tm??L.team));label(n,x,1010)});
+  [['jeep','wrecked'],['gun','gun knocked out']].forEach(([ty,n],k)=>{const x=1060,y=930+k*70;drawVeh(veh(ty,x,y,[],L.team,ty==='gun'?{gunDead:true}:{alive:false}));label(n,x,y+38)});
+  ['frag','flash','smoke'].forEach((k,j)=>{drawNade(ctx,110+j*70,1110,k,now,2.2);label(k,110+j*70,1140)});
+  drawC4({x:330,y:1110});label('C4 charge',330,1140);
+  smokes.length=0;smokes.push(smokeDemo);for(const sm of smokes){const R=smokeR(sm);for(let k=0;k<9;k++){const a=sm.seed+k*2.39,rr2=R*(k?.55:0)*(.6+.4*Math.sin(sm.seed+k)),px=sm.x+Math.cos(a)*rr2,py=sm.y+Math.sin(a)*rr2,pr=R*(k?.62:.8);const gr=ctx.createRadialGradient(px,py,0,px,py,pr);gr.addColorStop(0,'rgba(150,152,146,.46)');gr.addColorStop(.55,'rgba(132,134,128,.3)');gr.addColorStop(1,'rgba(120,122,116,0)');ctx.fillStyle=gr;ctx.beginPath();ctx.arc(px,py,pr,0,7);ctx.fill()}}label('smoke cloud',700,1160);
+  MAT.forEach(([,n],k)=>label('crater: '+n,170+k*230,1330));
+  heading('BUILDING',1380);const ms=(kind,x,o={})=>({kind,x,y:1440,f:0,i:-1,team:L.team,seed:3+x,hp:SMAX[kind],maxhp:SMAX[kind],...o});
+  [[ms('bags',110),'sandbags'],[ms('wire',230),'barbed wire'],[ms('hole',360,{camo:true}),'foxhole + camo'],[ms('camo',490),'camo net (roof)'],[ms('tent',640),'medic tent'],[ms('tent',800,{hp:60}),'tent, shot up'],[ms('bags',930,{hp:40}),'sandbags, damaged']].forEach(([st,n])=>{if(st.kind!=='camo')drawStruct(st);if(st.kind==='camo'||st.camo)drawCamo(st);label(n,st.x,1480)});
+  $l('zoomV').textContent=L.zoom.toFixed(2);$l('aimV').textContent=L.aim+'°';
+  requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+})();
+</script></body></html>
