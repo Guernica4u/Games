@@ -308,7 +308,7 @@
       : "Couldn't load: " + m;
   };
   addEventListener('error', stuck, true); addEventListener('unhandledrejection', stuck);
-  setTimeout(() => { if (document.getElementById('loadPct').textContent === '0%') stuck(); }, 20000);
+  setTimeout(() => { if (document.getElementById('loadPct')?.textContent === '0%') stuck(); }, 20000);
   if (location.protocol === 'file:') stuck(); }
 window.HINTS = ["Point a gun at the clerk. They'll open the register.", "Hold E at the till to sweep the cash into your duffel.", "People who run away call the police. Be gone before they arrive.", "Bring the duffel home and drop its cash in the road case. Bank it on the computer.", "Press E with nothing nearby to open your inventory.", "Hold Q or Tab for the weapon wheel.", "F puts the gun in your hand into your bag.", "M opens the map and the job list.", "H switches the headlights on and off.", "Spare guns and gear go in the road case when the gun board is full.", "The hideout computer sells cars, guns, clothes and gear.", "Change outfits in the locker room behind the gun board.", "Press F at the gun board to restock ammo.", "Running slow? Turn on Chromebook graphics in Settings."];
 { let n = Math.floor(Math.random() * HINTS.length); const el = document.getElementById('ldTip'); el.textContent = HINTS[n];
