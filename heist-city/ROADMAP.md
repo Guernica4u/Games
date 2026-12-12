@@ -367,6 +367,12 @@ I'll keep this one a surprise. It won't change anything that already exists; it'
 - Parked sedans no longer have a steering wheel floating outside them (it copied the van's wheel spot while you drove the van).
 - Main menu panel narrower (300 px).
 
+## Thirty-ninth round (done)
+- Heist City is a free browser game now, live at https://guernica4u.github.io/Games/. Three.js and Rapier are hosted in lib/ (no CDN), and the loading screen says why if something fails.
+- Walk and run rebuilt (Char.animate): the feet lead and two-bone IK places the legs. A foot lands heel first, stays put while the body passes over it, rolls off the toes and swings through. Average foot slip is under 5 cm/s at walk and sprint (the old run slid at about 4 m/s). Running has a real moment in the air, a high heel and knee, square elbows and a lean. Everyone uses it.
+- Stepping sideways with a gun up or in first person: the hips turn toward the way you're going (player.turn) and the chest stays on the aim.
+- Gun board: the pistol's rear peg sits in the corner behind the trigger guard (0.57 along the gun, was 0.42).
+
 ## Ideas I'm also considering (only if you say yes)
 - Masks on and off, with civilians reacting differently when you're masked.
 - A camera you can shoot to stay hidden.
