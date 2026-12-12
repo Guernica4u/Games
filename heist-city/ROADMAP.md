@@ -373,6 +373,10 @@ I'll keep this one a surprise. It won't change anything that already exists; it'
 - Stepping sideways with a gun up or in first person: the hips turn toward the way you're going (player.turn) and the chest stays on the aim.
 - Gun board: the pistol's rear peg sits in the corner behind the trigger guard (0.57 along the gun, was 0.42).
 
+## Fortieth round (done)
+- Third person with a gun out: the body faces the way you move, like unarmed, with the gun lowered along it. It turns to your view only while aiming and for 1.5 s after a shot. First person still always faces your view.
+- Run toned down (the round before overstrode on a straight leg and kicked its heels up too far): the foot comes down nearly under the body on a bent knee, knee bend tops out at 1.7 rad (was 2.1), less hip drop, twist, lean and arm swing.
+
 ## Ideas I'm also considering (only if you say yes)
 - Masks on and off, with civilians reacting differently when you're masked.
 - A camera you can shoot to stay hidden.

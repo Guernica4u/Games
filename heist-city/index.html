@@ -1002,23 +1002,23 @@ class Char {
     const p = this.parts, v = this.speed, run = smooth(clamp((v - 2.1) / 2.6, 0, 1));
     this.amp += (clamp(v / 1.1, 0, 1) - this.amp) * Math.min(1, dt * 8);
     const a = this.amp, ra = run * a, TAU = Math.PI * 2;
-    const cycle = 0.72 + 0.4 * v + 0.45 * run, duty = lerp(0.61, 0.3, run); // metres per two steps; how much of it each foot is down
+    const cycle = 0.72 + 0.4 * v + 0.28 * run, duty = lerp(0.61, 0.24, run); // metres per two steps; how much of it each foot is down
     this.phase += this.dir * dt * v / cycle * TAU;
     const u = this.phase / TAU, s = Math.sin(this.phase), c = Math.cos(this.phase); // the left foot lands at u = 0, the right at 0.5
     this.twist += ((this.turn ?? 0) * a - this.twist) * Math.min(1, dt * 8); // stepping sideways: the hips turn the way you're going
 
     // hips: lowest just after each landing, up over the standing leg (walking) or in the air (running); they turn and tip with the legs
-    const P = p.pelvis, bob = Math.cos(2 * TAU * (u - lerp(0.06, 0.15, run)));
+    const P = p.pelvis, bob = Math.cos(2 * TAU * (u - lerp(0.06, 0.12, run)));
     P.pivot.rotation.order = p.belly.pivot.rotation.order = 'YXZ'; // the sideways turn goes on the outside
-    const px = (0.02 + 0.06 * run) * a, py = -c * lerp(0.09, 0.13, run) * a;
-    const pz = s * lerp(0.045, 0.06, run) * a + this.limp * 0.12 * Math.max(0, s) * a; // limping: the hips dip on the bad side
-    P.pivot.position.set(P.rest.x + s * lerp(0.014, 0.006, run) * a, P.rest.y - (lerp(0.022, 0.055, run) + bob * lerp(0.015, 0.036, run)) * a, P.rest.z);
+    const px = (0.02 + 0.04 * run) * a, py = -c * 0.09 * a;
+    const pz = s * 0.045 * a + this.limp * 0.12 * Math.max(0, s) * a; // limping: the hips dip on the bad side
+    P.pivot.position.set(P.rest.x + s * lerp(0.014, 0.006, run) * a, P.rest.y - (lerp(0.022, 0.045, run) + bob * lerp(0.015, 0.022, run)) * a, P.rest.z);
     P.pivot.rotation.set(px, py + this.twist, pz);
 
     for (const [S, sg] of [['L', 1], ['R', -1]]) {
       const T = p['thigh' + S], K = p['shin' + S], F = p['foot' + S], hA = F.at[1]; // hA: the ankle's height
-      const k = ((sg > 0 ? u : u + 0.5) % 1 + 1) % 1, half = cycle * duty / 2, mid = lerp(-0.02, -0.1, run); // mid: the steps sit a little behind the hips
-      const off = lerp(0.95, 1.15, run), on = lerp(-0.32, -0.06, run); // foot pitch as it leaves (toes down) and lands (heel first)
+      const k = ((sg > 0 ? u : u + 0.5) % 1 + 1) % 1, half = cycle * duty / 2, mid = lerp(-0.02, -0.17, run); // mid: running, the foot comes down nearly under the body and pushes off behind
+      const off = lerp(0.95, 1.0, run), on = lerp(-0.32, -0.05, run); // foot pitch as it leaves (toes down) and lands (heel first)
       let z, pitch, lift = 0;
       if (k < duty) { // on the ground: going back exactly as fast as the body goes forward
         const t = k / duty; z = mid + half * (1 - 2 * t);
@@ -1026,8 +1026,8 @@ class Char {
       } else { // swinging through; it's already slowing for the landing as it comes down
         const t = (k - duty) / (1 - duty), m = -cycle * (1 - duty) * lerp(0.25, 0.22, run), t2 = t * t, t3 = t2 * t;
         z = mid + (2 * t3 - 3 * t2 + 1) * -half + (t3 - 2 * t2 + t) * m + (3 * t2 - 2 * t3) * half + (t3 - t2) * m;
-        lift = Math.sin(Math.PI * t ** 0.8) ** 1.5 * lerp(0.045, 0.3, run);
-        pitch = lerp(off, on, smooth(clamp(t / 0.85, 0, 1))) + 0.5 * run * Math.sin(Math.PI * t ** 0.7);
+        lift = Math.sin(Math.PI * t ** 0.8) ** 1.5 * lerp(0.045, 0.2, run);
+        pitch = lerp(off, on, smooth(clamp(t / 0.85, 0, 1))) + 0.35 * run * Math.sin(Math.PI * t ** 0.7);
       }
       // the ankle, with the foot pivoting on the ball (toes down) or the heel (toes up)
       const f = pitch * a, e = f > 0 ? 0.12 : -0.05, sf = Math.sin(f), cf = Math.cos(f);
@@ -1045,14 +1045,14 @@ class Char {
       F.pivot.rotation.x = (f - (sh - rS)) * w;
       // arms: opposite to the legs, from the shoulder; running, the elbows stay bent about square and pump
       const as = sg * Math.cos(this.phase - 0.25), U = p['upper' + S].pivot.rotation; // + = this arm is back
-      U.x = (as * lerp(0.36, 0.72, run) + lerp(-0.03, 0.16, run)) * a;
+      U.x = (as * lerp(0.36, 0.55, run) + lerp(-0.03, 0.1, run)) * a;
       U.z = sg * (lerp(0.05, 0.14, run) + as * 0.06 * run) * a;
-      p['fore' + S].pivot.rotation.x = -0.2 - (lerp(0.12, 1.25, run) + (0.5 - 0.5 * as) * lerp(0.3, 0.45, run)) * a;
+      p['fore' + S].pivot.rotation.x = -0.2 - (lerp(0.12, 1.1, run) + (0.5 - 0.5 * as) * 0.3) * a;
     }
     // the spine undoes the hips' tip and twist, the shoulders turn with the arms; idle breathing when still
     p.belly.pivot.rotation.set(0.05 * ra, -py - this.twist + c * 0.04 * a, -pz * 0.7);
-    p.chest.pivot.rotation.set(0.09 * ra - 0.015 * a * bob + Math.sin(this.t * 1.6) * 0.015 * (1 - a), c * lerp(0.07, 0.16, run) * a, -pz * 0.3);
-    p.head.pivot.rotation.set(-0.15 * ra - 0.02 * a, -c * lerp(0.11, 0.2, run) * a, 0); // eyes stay level and ahead (set fresh each frame, or flinches and poses pile up and turn it round)
+    p.chest.pivot.rotation.set(0.09 * ra - 0.015 * a * bob + Math.sin(this.t * 1.6) * 0.015 * (1 - a), c * lerp(0.07, 0.1, run) * a, -pz * 0.3);
+    p.head.pivot.rotation.set(-0.15 * ra - 0.02 * a, -c * lerp(0.11, 0.14, run) * a, 0); // eyes stay level and ahead (set fresh each frame, or flinches and poses pile up and turn it round)
   }
 
   turnTo(yaw, dt) {
@@ -2801,7 +2801,9 @@ function updateGun(dt) {
   if (rw) off.lerp(tv.fromArray(gs.cur === 'pistol' ? (firstPerson ? [-0.02, -0.12, 0.34] : [-0.05, -0.33, 0.3]) : [-0.07, -0.21, 0.24]), rw); // (first person: high enough to watch)
   const bob = player.amp * (1 - gs.ads * 0.8); // after the reload pose, so the gun keeps bobbing while you reload on the move
   off.x += Math.sin(player.phase) * 0.008 * bob; off.y += Math.abs(Math.cos(player.phase)) * 0.008 * bob + 0.012 * gs.kick;
-  aimQ.setFromEuler(EUL.set(camPitch + gs.rp, camYaw + gs.ry, 0));
+  // the gun points where you look when it's up (always, in first person); lowered, it goes with the body
+  const ry = player.root.rotation.y, up1 = firstPerson ? 1 : gs.ready, gunYaw = ry + Math.atan2(Math.sin(camYaw - ry), Math.cos(camYaw - ry)) * up1;
+  aimQ.setFromEuler(EUL.set(camPitch * up1 + gs.rp, gunYaw + gs.ry, 0));
   gunP.copy(off).applyQuaternion(aimQ).add(eyeP);
   K[2].set(-0.02, -0.27, 0.2).applyQuaternion(aimQ).add(eyeP); // the pistol's "ready": muzzle forward, tucked at the chest
   const lk = firstPerson ? 0.45 : 1; // first person: muzzle just dipped, no swing across the face (the stock rose like a fin)
@@ -2811,7 +2813,7 @@ function updateGun(dt) {
   if (gs.cur === 'shotgun') {
     // over the shoulder, round the outside (see SG_KEYS): pulled up off the back, swung out and up the right side, then down onto the target
     K[0].copy(holP); K[1].copy(holP).addScaledVector(tv.set(0, 0, 1).applyQuaternion(hq), -0.2);
-    yawQ.setFromEuler(EUL.set(0, camYaw, 0));
+    yawQ.setFromEuler(EUL.set(0, gunYaw, 0));
     for (let i = 2; i < 5; i++) K[i].copy(SG_KEYS[i][0]).applyQuaternion(yawQ).add(eyeP);
     K[5].copy(gunP);
     const u = seg(t, D.grab, 1); let i = 0; while (i < 4 && u > SG_T[i + 1]) i++;
@@ -5106,8 +5108,9 @@ function updatePlayer(dt) {
   const target = !m.lengthSq() ? 0 : gs.ads > 0.5 ? 1.4 : keys.ShiftLeft || keys.ShiftRight ? 5.5 : 2.0; // walk slowly while aiming
   player.speed += (target - player.speed) * Math.min(1, dt * 8);
   if (m.lengthSq()) m.normalize();
-  if (firstPerson || weapon) {
-    player.root.rotation.y = camYaw; // body faces where you look (and where the gun points)
+  const gunUp = weapon && (aiming || performance.now() - gs.firedAt < 1500); // aiming or just fired; with the gun down you face the way you go
+  if (firstPerson || gunUp) {
+    if (firstPerson) player.root.rotation.y = camYaw; else player.turnTo(camYaw, dt * 2); // body faces where you look (and where the gun points)
     player.dir = m.dot(f) < -0.3 ? -1 : 1;
     player.turn = m.lengthSq() ? clamp(Math.atan2(-m.dot(r) * player.dir, m.dot(f) * player.dir), -1.1, 1.1) : 0; // (left is +)
   } else {
@@ -5118,7 +5121,7 @@ function updatePlayer(dt) {
   else player.vel.multiplyScalar(Math.max(0, 1 - dt * 8));
   player.animate(dt); // position comes from the physics capsule (stepPlayer)
   // with a gun up, the spine bends with the aim, so the shoulders follow the gun when you look up or down
-  const w = gs.blend;
+  const w = gs.blend * (firstPerson ? 1 : gs.ready);
   player.parts.belly.pivot.rotation.x += camPitch * 0.25 * w;
   player.parts.chest.pivot.rotation.x += camPitch * 0.35 * w;
 }
