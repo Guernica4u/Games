@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Games</title>
+<meta name="description" content="Free browser games: Heist City and Ashford Line.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='%230b0d10' d='M0 0h16v16H0z'/><path fill='%236d9bff' d='M5 3l8 5-8 5z'/></svg>">
+<style>
+  :root { --cond: Bahnschrift, 'DIN Alternate', 'Roboto Condensed', 'Arial Narrow', sans-serif; --acc: #2f62d6; --acc2: #6d9bff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; background: #07090b; color: #e9ecef; font: 16px/1.5 Bahnschrift, 'Segoe UI', system-ui, sans-serif; }
+  header { padding: 22px 28px 18px; }
+  h1 { margin: 0; font: 700 22px/1 var(--cond); font-stretch: condensed; letter-spacing: .08em; text-transform: uppercase; }
+  main { flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 2px; }
+
+  /* one game: the whole tile is the link (the title's link is stretched over it) */
+  .game { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 380px; overflow: hidden; }
+  .game > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .info { position: relative; padding: 22px 28px 26px; background: #07090be0; border-top: 3px solid transparent; }
+  h2 { margin: 0; font: 700 clamp(34px, 4.4vw, 60px)/1 var(--cond); font-stretch: condensed; text-transform: uppercase; }
+  h2 a { color: inherit; text-decoration: none; }
+  h2 a::after { content: ''; position: absolute; inset: -100vh 0 0; }
+  .info p { margin: 10px 0 0; max-width: 52ch; color: #c3c9d0; }
+  .info .note { color: #98a0a9; font-size: 14px; }
+  .play { display: inline-block; margin-top: 18px; padding: 9px 26px; background: var(--acc); font: 700 18px/1.2 var(--cond); font-stretch: condensed; }
+  .more { position: relative; z-index: 1; margin-left: 18px; color: var(--acc2); }
+  .game:hover .info, .game:focus-within .info { border-top-color: var(--acc2); }
+  .game:hover .play { background: #3b72ee; }
+  @media (max-width: 860px) {
+    .game { min-height: 0; justify-content: flex-start; }
+    .game > img { position: static; height: auto; }
+  }
+  a:focus-visible { outline: 2px solid var(--acc2); outline-offset: 4px; }
+</style>
+</head>
+<body>
+<header><h1>Pick a game</h1></header>
+<!-- To add a game: put it in its own folder, add a 1600 x 1000 picture to img/, and copy one <article>. -->
+<main>
+  <article class="game">
+    <img src="img/heist-city.jpg" alt="The robber standing across the lot from a lit gas station at night" width="1600" height="1000">
+    <div class="info">
+      <h2><a href="heist-city/">Heist City</a></h2>
+      <p>Rob the gas station, get away before the police arrive, and spend the cash on cars, guns and masks.</p>
+      <p class="note">3D, first or third person. Needs a keyboard and mouse.</p>
+      <span class="play" aria-hidden="true">Play</span>
+    </div>
+  </article>
+  <article class="game">
+    <img src="img/ashford-line.jpg" alt="Top-down view of squads and a truck moving through fields, houses and woods" width="1600" height="1000">
+    <div class="info">
+      <h2><a href="ashford-line/ashford.html">Ashford Line</a></h2>
+      <p>Two armies fight over a town. Command your squads, or sit back and read what each soldier is thinking.</p>
+      <p class="note">Top-down battle. Needs a mouse. Bloody.</p>
+      <span class="play" aria-hidden="true">Play</span><a class="more" href="ashford-line/scenarios.html">Small staged fights</a>
+    </div>
+  </article>
+</main>
+</body>
+</html>

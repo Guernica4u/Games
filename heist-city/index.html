@@ -44,22 +44,42 @@
   #ammo b { font-size: 30px; font-weight: 600; } #ammo b.low { color: #ff7a6e; } #ammo .sp { color: #aab2bc; } #ammo small { display: block; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #aab2bc; margin-top: 1px; }
   #ammo .pips { display: flex; gap: 3px; justify-content: flex-end; margin-top: 4px; } #ammo .pips i { width: 4px; height: 12px; background: #ffffff30; }
   #ammo .pips i.on { background: #e8ebef; }
-  #start { position: fixed; inset: 0; display: flex; flex-direction: column; gap: 18px; align-items: center; justify-content: center; color: #fff; font-family: var(--ui); background: radial-gradient(ellipse at center, #0006, #000e); }
-  #start .title { font: 900 68px var(--ui); letter-spacing: .16em; text-shadow: 0 4px 30px #000; }
-  #start .tag { color: #ffd34d; letter-spacing: .3em; text-transform: uppercase; font-size: 13px; margin-top: -14px; }
-  #start .load { display: flex; flex-direction: column; align-items: center; gap: 12px; }
-  #start .loadTitle { font: 900 58px var(--ui); letter-spacing: .16em; text-shadow: 0 4px 30px #000; }
-  #start .loadTag { color: #ffd34d; letter-spacing: .34em; text-transform: uppercase; font-size: 11px; margin-top: -6px; }
-  #start .loadTrack { width: min(420px, 72vw); height: 5px; background: #ffffff1c; border-radius: 3px; overflow: hidden; margin-top: 14px; }
-  #start .loadTrack i { display: block; height: 100%; width: 0; background: #ffd34d; border-radius: 3px; transition: width .25s ease; }
-  #start .loadTxt { min-height: 16px; font-size: 12px; letter-spacing: .08em; color: #c9d1d9; }
-  #start .loadTip { margin-top: 10px; max-width: 430px; text-align: center; font-size: 12px; line-height: 1.6; color: #7f8a96; }
-  #start .btns { display: flex; flex-direction: column; gap: 8px; width: 250px; }
-  #start button { font: 600 17px var(--ui); color: #fff; background: #ffffff12; border: 1px solid #fff3; border-radius: 8px; padding: 10px; cursor: pointer; }
-  #start button:hover { background: #ffd34d; color: #111; border-color: #ffd34d; }
+  #start { position: fixed; inset: 0; z-index: 50; display: flex; color: #e9ecef; font-family: var(--ui); --c: 'Bahnschrift SemiCondensed', 'Bahnschrift Condensed', Bahnschrift, 'Arial Narrow', sans-serif; --line: #ffffff26; --dim: #8d949b; }
+  #start.loading { background: #07090b; }
+  body.inMenu #status, body.inMenu #hint, body.inMenu #prompt, body.inMenu #subs, body.inMenu #cross, body.inMenu #fps, body.inMenu #alert, body.inMenu #chat { display: none !important; }
+  #start .ld { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 7vw 9vh; }
+  #start .ldTitle { font: 700 min(96px, 12vw) var(--c); letter-spacing: .08em; line-height: .9; }
+  #start .ldTag { margin-top: 10px; font: 700 14px var(--c); letter-spacing: .42em; color: #6d9bff; }
+  #start .ldTip { margin-top: 7vh; max-width: 560px; min-height: 64px; padding: 12px 16px; background: #ffffff0a; border-left: 3px solid #6d9bff; }
+  #start .ldTip small { display: block; font: 700 11px var(--c); letter-spacing: .24em; color: var(--dim); margin-bottom: 5px; }
+  #start .ldTip span { font-size: 16px; line-height: 1.45; transition: opacity .35s; }
+  #start .ldRow { display: flex; justify-content: space-between; margin-top: 4vh; font: 600 13px var(--c); letter-spacing: .14em; color: var(--dim); text-transform: uppercase; }
+  #start .ldTrack { height: 3px; margin-top: 10px; background: #ffffff1a; } #start .ldTrack i { display: block; height: 100%; width: 0; background: #6d9bff; transition: width .25s; }
+  #start .mn { width: 300px; flex: none; display: flex; flex-direction: column; padding: 7vh 34px 26px; background: #07090be6; border-right: 1px solid var(--line); }
+  #start .mnTitle { font: 700 54px var(--c); letter-spacing: .08em; line-height: .92; }
+  #start .mnTag { margin-top: 8px; font: 700 12px var(--c); letter-spacing: .4em; color: #6d9bff; text-transform: uppercase; }
+  #start .mnStats { display: flex; gap: 22px; margin-top: 26px; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  #start .mnStats div { font: 600 11px var(--c); letter-spacing: .16em; color: var(--dim); text-transform: uppercase; } #start .mnStats b { display: block; margin-top: 3px; font: 700 20px var(--c); letter-spacing: .02em; color: #fff; font-variant-numeric: tabular-nums; }
+  #start .btns { display: flex; flex-direction: column; margin-top: 4vh; }
+  #start .btns button { text-align: left; padding: 11px 14px; border: 0; border-left: 3px solid transparent; background: none; color: #c9ced5; font: 700 24px var(--c); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+  #start .btns button:hover, #start .btns button.on { color: #fff; background: #ffffff0d; border-left-color: #6d9bff; }
+  #start .btns #bPlay { color: #fff; }
+  #start .mnTip { margin-top: auto; padding: 12px 14px; background: #ffffff0a; border-left: 3px solid #6d9bff; font-size: 13px; line-height: 1.45; color: #c9ced5; }
+  #start .mnTip small { display: block; font: 700 10px var(--c); letter-spacing: .24em; color: var(--dim); margin-bottom: 4px; }
+  #start .mnFoot { margin-top: 14px; font-size: 12px; color: var(--dim); } #start .mnFoot b { color: #fff; }
+  #start .side { align-self: center; margin-left: 34px; max-height: 84vh; overflow: auto; scrollbar-width: thin; scrollbar-color: #ffffff33 transparent; }
+  #start .panel { width: 440px; padding: 18px 22px; background: #07090be6; border: 1px solid var(--line); }
   #start .panel:not(.show) { display: none !important; }
-  #controls { font-size: 13px; line-height: 1.9; background: #000b; border: 1px solid #fff3; padding: 12px 18px; border-radius: 8px; max-width: 780px; text-align: center; }
-  #controls b { color: #ffd34d; }
+  #start .panel h2 { margin: 0 0 12px; font: 700 15px var(--c); letter-spacing: .2em; }
+  #controls .k { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-bottom: 1px solid #ffffff12; font-size: 14px; color: #c9ced5; }
+  #controls .k b { flex: none; font: 700 13px var(--c); letter-spacing: .06em; color: #fff; }
+  #controls h3 { margin: 14px 0 4px; font: 700 11px var(--c); letter-spacing: .22em; color: #6d9bff; }
+  #controls .k { align-items: center; }
+  #controls .kb { flex: none; min-width: 64px; padding: 4px 10px; background: none; border: 1px solid #ffffff38; color: #fff; font: 700 13px var(--c); letter-spacing: .06em; cursor: pointer; }
+  #controls .kb:hover { border-color: #6d9bff; } #controls .kb.moved { color: #6d9bff; }
+  #controls .kb.on { background: #2f62d6; border-color: #6d9bff; }
+  #controls .kbReset { margin-top: 16px; padding: 7px 14px; background: none; border: 1px solid #ffffff38; color: #c9ced5; font: 700 12px var(--c); letter-spacing: .16em; text-transform: uppercase; cursor: pointer; }
+  #controls .kbReset:hover { border-color: #6d9bff; color: #fff; }
   #hud { display: none !important; }
   #board { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; gap: 30px; background: #000d; color: #fff; font-family: var(--ui); }
   #board canvas { height: 86vh; border-radius: 8px; box-shadow: 0 0 0 2px #fff2, 0 10px 40px #000; }
@@ -203,6 +223,9 @@
   #shop .pcStats { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 7px; font: 600 11px var(--cond); letter-spacing: .12em; text-transform: uppercase; color: #ffffff66; }
   #shop .pcStats b { color: #e9ecef; font-size: 13px; letter-spacing: .02em; margin-left: 3px; text-transform: none; font-variant-numeric: tabular-nums; }
   #shop .pcChip { width: 20px; height: 12px; border: 1px solid #ffffff40; }
+  #shop .pcPaints { flex-basis: 100%; display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+  #shop .pcPaints { margin-right: 4px; } #shop .pcSw { width: 18px; height: 18px; padding: 0; border: 1px solid #ffffff40; outline-offset: 1px; cursor: pointer; }
+  #shop .pcSw:hover { border-color: #fff; } #shop .pcSw.on { outline: 2px solid var(--acc2); }
   #shop .pcBuy { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
   #shop .pcBuy > b { font: 700 21px var(--cond); font-variant-numeric: tabular-nums; } #shop .pcBuy > b.free { color: var(--dim); font-size: 16px; }
   #shop .pcBtn { width: 108px; padding: 7px 0; border: 1px solid #ffffff45; background: none; color: #fff; font: 700 13px var(--cond); letter-spacing: .12em; text-transform: uppercase; }
@@ -222,6 +245,11 @@
   #shop .pcRows div { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line2); font-size: 14px; color: var(--dim); }
   #shop .pcRows div:first-child { border-top: 1px solid var(--line2); } #shop .pcRows b { color: #fff; font: 700 17px var(--cond); font-variant-numeric: tabular-nums; }
   #shop .pcBank .pcBtn { width: auto; margin-top: 22px; padding: 10px 22px; font-size: 14px; }
+  #shop .pcDep { display: flex; align-items: stretch; margin-top: 22px; border: 1px solid #ffffff45; }
+  #shop .pcDep span { padding: 0 4px 0 12px; align-self: center; color: var(--dim); font: 700 18px var(--cond); }
+  #shop .pcDep input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: #fff; font: 700 18px var(--cond); letter-spacing: .04em; padding: 8px 4px; }
+  #shop .pcDep .pcBtn { margin: 0; border: 0; border-left: 1px solid #ffffff45; padding: 0 16px; font-size: 12px; }
+  #shop .pcDep:focus-within { border-color: var(--acc2); }
   #shop .pcBank p { margin: 14px 0 0; font-size: 13px; line-height: 1.5; color: var(--dim); }
   #shop .pcBar { flex: none; display: flex; align-items: stretch; height: 34px; background: #07090b; border-top: 1px solid var(--line); font: 700 13px var(--cond); letter-spacing: .14em; }
   #shop .pcBar > span { display: flex; align-items: center; padding: 0 14px; }
@@ -239,11 +267,11 @@
   #callEdge { position: fixed; inset: 0; pointer-events: none; display: none; box-shadow: inset 0 0 140px #ff2a1a70; animation: callPulse2 .55s ease-in-out infinite alternate; }
   @keyframes callPulse { to { transform: translateX(-50%) scale(1.06); background: #d93026e6; } }
   @keyframes callPulse2 { from { opacity: .35; } to { opacity: 1; } }
-  #settings { font-size: 14px; background: #000b; border: 1px solid #fff3; padding: 10px 16px; border-radius: 8px; cursor: default; display: flex; flex-direction: column; gap: 7px; min-width: 230px; }
-  #settings b { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #fffa; }
-  #settings label { cursor: pointer; display: flex; gap: 8px; align-items: center; }
-  #settings i { color: #fff8; font-size: 12px; }
-  #settings select { background: #222; color: #fff; border: 1px solid #fff4; border-radius: 4px; padding: 2px 4px; font: inherit; }
+  #settings { display: flex; flex-direction: column; gap: 2px; font-size: 15px; cursor: default; }
+  #settings label { cursor: pointer; display: flex; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid #ffffff12; }
+  #settings i { margin-left: auto; color: var(--dim); font-size: 12px; font-style: normal; }
+  #settings input { accent-color: #2f62d6; width: 16px; height: 16px; }
+  #settings select { background: #111418; color: #fff; border: 1px solid #ffffff40; border-radius: 0; padding: 3px 6px; font: inherit; font-size: 14px; }
 </style>
 </head>
 <body>
@@ -265,7 +293,14 @@
 <div id="banner"></div>
 <div id="wheel"><svg viewBox="-170 -170 340 340" width="340" height="340"></svg><div id="wheelInfo"></div></div>
 <div id="ammo"></div>
-<div id="start"><div class="load"><div class="loadTitle">HEIST CITY</div><div class="loadTag">Night shift</div><div class="loadTrack"><i id="loadBar"></i></div><div class="loadTxt" id="loadTxt">Waking up the city…</div><div class="loadTip">Rob the gas station, bring the duffel home, bank it on the hideout computer.</div></div></div>
+<div id="start" class="loading"><div class="ld"><div class="ldTitle">HEIST CITY</div><div class="ldTag">NIGHT SHIFT</div>
+  <div class="ldTip"><small>TIP</small><span id="ldTip"></span></div>
+  <div class="ldRow"><span id="loadTxt">Waking up the city…</span><span id="loadPct">0%</span></div><div class="ldTrack"><i id="loadBar"></i></div></div></div>
+<script>
+window.HINTS = ["Point a gun at the clerk. They'll open the register.", "Hold E at the till to sweep the cash into your duffel.", "People who run away call the police. Be gone before they arrive.", "Bring the duffel home and drop its cash in the road case. Bank it on the computer.", "Press E with nothing nearby to open your inventory.", "Hold Q or Tab for the weapon wheel.", "F puts the gun in your hand into your bag.", "M opens the map and the job list.", "H switches the headlights on and off.", "Spare guns and gear go in the road case when the gun board is full.", "The hideout computer sells cars, guns, clothes and gear.", "Change outfits in the locker room behind the gun board.", "Press F at the gun board to restock ammo.", "Running slow? Turn on Chromebook graphics in Settings."];
+{ let n = Math.floor(Math.random() * HINTS.length); const el = document.getElementById('ldTip'); el.textContent = HINTS[n];
+  window.__ldTips = setInterval(() => { el.style.opacity = 0; setTimeout(() => { n = (n + 1) % HINTS.length; el.textContent = HINTS[n]; el.style.opacity = 1; }, 350); }, 4500); }
+</script>
 <div id="board"><canvas id="mapC" width="300" height="750"></canvas><div class="jobs"></div></div>
 <div id="shop" class="ui"></div><div id="workbench" class="ui"></div><div id="blackjack" class="ui"></div><div id="wardrobe" class="ui"></div><div id="cheats" class="ui"></div><div id="inv" class="ui"></div>
 <div id="chatBox" class="ui"><input id="chatIn" maxlength="120" autocomplete="off" spellcheck="false" placeholder="Say something  ·  /cheat for cheats"></div>
@@ -289,13 +324,13 @@ await RAPIER.init();
 // ---------- loading screen ----------
 // The module is one long top-level await chain: the bar counts the model files, and the labels say what is being built.
 const LOAD = (() => {
-  const bar = document.getElementById('loadBar'), txt = document.getElementById('loadTxt');
+  const bar = document.getElementById('loadBar'), txt = document.getElementById('loadTxt'), pct = document.getElementById('loadPct');
   let done = 0, total = 10;
   return {
     total(n) { total = Math.max(1, n); },
     note(s) { if (txt && s) txt.textContent = s; },
-    step(s) { done = Math.min(total, done + 1); if (bar) bar.style.width = `${Math.round(done / total * 100)}%`; if (txt && s) txt.textContent = s; },
-    finish() { if (bar) bar.style.width = '100%'; },
+    step(s) { done = Math.min(total, done + 1); if (bar) bar.style.width = `${Math.round(done / total * 100)}%`; if (pct) pct.textContent = `${Math.round(done / total * 100)}%`; if (txt && s) txt.textContent = s; },
+    finish() { if (bar) bar.style.width = '100%'; if (pct) pct.textContent = '100%'; },
   };
 })();
 const loadGLB = (url, optional = false) => {
@@ -1432,7 +1467,7 @@ let lockerDoor;
   B(x1, 3.85, -72.5, x1 + 0.25, 3.95, -71.5, 0x24282d, false); { const m = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.02, 0.9), new THREE.MeshBasicMaterial({ color: 0xfff1d6 })); m.position.set(x1 + 0.13, 3.84, -72); scene.add(m); } // a lamp over the door
   for (let z = z0 + 0.6; z < z1; z += 0.6) if (z < d0 - 0.3 || z > d1 + 0.3) B(x1, 0.1, z, x1 + 0.05, H, z + 0.08, 0x535a61, false); // ribs on the front
 
-  // the bays: yellow lines, a wheel stop at the wall, the number painted at the lane end, a light over each
+  // the bays: yellow lines, the number painted at the lane end, a light over each
   const BX = [-32.6, -28.2, -23.8, -19.4, -15.0]; // 4.4 m wide, 7 m deep: room for bigger cars
   const floorText = (txt, x, z, rot) => picture(128, 128, g => { g.fillStyle = '#d9b43c'; g.font = '700 100px Bahnschrift, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, 64, 68); },
     1, 1, 0, x, 0.11, z, 'lambert').geometry.rotateX(-Math.PI / 2).rotateY(rot);
@@ -1442,7 +1477,6 @@ let lockerDoor;
     for (let k = 0; k < 4; k++) {
       const cx = (BX[k] + BX[k + 1]) / 2, cz = (wz + lane) / 2;
       BAYS.push([cx, cz, s]);
-      B(cx - 0.9, 0.1, wz - s * 1.1 - 0.1, cx + 0.9, 0.2, wz - s * 1.1 + 0.1, 0xb9bcc0, false);
       floorText(String(BAYS.length), cx, lane - s * 0.7, s > 0 ? Math.PI : 0);
       fixture(cx, cz, true);
     }
@@ -1531,7 +1565,6 @@ let lockerDoor;
   // the gun board: three tall dark pegboards (SMALL GUNS, the MODIFYING showcase, BIG GUNS), no frame, just slim black trim.
   // Each gun slot has its shape painted on the board and two hooks; your own guns hang in the top slots, bigger than life
   { const gz0 = -75.4, gz1 = -68.6, gy0 = 1.05, gy1 = 3.85, cz = -72, fx = ix0 + 0.045;
-    const PEG = new THREE.BoxGeometry(0.05, 0.012, 0.012).translate(0.025, 0, 0), hooks = [];
     const board = (z0, z1, label, slots, kind, draw) => {
       B(ix0, gy0, z0, fx - 0.002, gy1, z1, 0x16181b, false);
       for (const [a0, b0, a1, b1] of [[gy0 - 0.025, z0, gy0, z1], [gy1, z0, gy1 + 0.025, z1], [gy0, z0 - 0.025, gy1, z0], [gy0, z1, gy1, z1 + 0.025]]) B(ix0, a0, b0, fx + 0.01, a1, b1, 0x2a2e33, false);
@@ -1542,7 +1575,6 @@ let lockerDoor;
         if (label) { g.fillStyle = '#aab2bc'; g.font = '600 24px Bahnschrift, Arial, sans-serif'; g.fillText(label.split('').join(String.fromCharCode(8202)), 18, 34); g.fillStyle = '#aab2bc44'; g.fillRect(18, 44, 56, 2); }
         draw?.(g, w, h);
       }, z1 - z0, gy1 - gy0, Math.PI / 2, fx, (gy0 + gy1) / 2, (z0 + z1) / 2, 'lambert');
-      for (const [y, z] of slots) for (const dz of kind === 'pistol' ? [-0.08, 0.08] : [-0.4, 0.4]) hooks.push([y - (kind === 'pistol' ? 0.12 : 0.08), z + dz]);
     };
     const small = [], big = [];
     for (let r = 0; r < 4; r++) for (let c = 0; c < 2; c++) small.push([GUN_SLOT.pistol[0] - r * 0.62, GUN_SLOT.pistol[1] - c * 1.0]);
@@ -1553,8 +1585,6 @@ let lockerDoor;
       for (let y = 70; y < h - 20; y += 26) { g.fillStyle = '#121416'; g.fillRect(14, y, w - 28, 5); }
       g.strokeStyle = '#e8f0ff'; g.lineWidth = 4; g.strokeRect(10, 56, w - 20, h - 70); });
     for (const z of [cz - 0.55, cz + 0.55]) { B(fx, 2.2, z - 0.05, fx + 0.17, 2.26, z + 0.05, 0x2a2e33, false); B(fx + 0.11, 2.26, z - 0.05, fx + 0.17, 2.36, z + 0.05, 0x2a2e33, false); B(fx, 2.26, z - 0.045, fx + 0.11, 2.28, z + 0.045, 0x8a3a2a, false); }
-    const pegs = new THREE.InstancedMesh(PEG, new THREE.MeshLambertMaterial({ color: 0x8f969d }), hooks.length), o = new THREE.Object3D();
-    hooks.forEach(([y, z], i) => { o.position.set(fx, y, z); o.updateMatrix(); pegs.setMatrixAt(i, o.matrix); }); scene.add(pegs); HIDE_INSIDE.push(pegs);
     { const m = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.02, 6.8), ledMat); m.position.set(ix0 + 0.2, gy1 + 0.12, cz); scene.add(m); HIDE_INSIDE.push(m); B(ix0, gy1 + 0.13, gz0, ix0 + 0.25, gy1 + 0.2, gz1, 0x1e2125, false); }
     B(ix0, 0.1, gz0, ix0 + 0.6, 0.95, gz1, 0x2a2e33); B(ix0, 0.95, gz0 - 0.05, ix0 + 0.66, 1.0, gz1 + 0.05, 0x1e2125, false);
     for (let z = gz0; z < gz1 - 0.1; z += (gz1 - gz0) / 3) { B(ix0 + 0.6, 0.15, z + 0.04, ix0 + 0.61, 0.9, z + 2.23, 0x353a40, false); B(ix0 + 0.61, 0.8, z + 0.9, ix0 + 0.63, 0.83, z + 1.37, chrome, false); }
@@ -2120,6 +2150,8 @@ else {
 }
 // the duffel: modelled in Blender (models/bag_blend.py); the code-built olive capsule is the fallback
 const BAG_GLB = await loadGLB('models/bag.glb', true);
+const DRILL_GLB = await loadGLB('models/drill.glb', true);
+const VAN_GLB = await loadGLB('models/van.glb', true); // the van's outside and rear door: models/van_blend.py // the drill: models/drill_blend.py, same palette as the duffel
 const BAG_MAT = new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 18, specular: 0x2a2a2a }); // a dull nylon sheen, so the panels and straps read on a black bag
 const BAG_GEO = BAG_GLB ? merge(glbParts(BAG_GLB.scene, 'bag')) : mergeGeometries([
   G(new THREE.CapsuleGeometry(0.19, 0.55, 2, 8).rotateZ(Math.PI / 2).scale(1, 0.85, 1), 0x56653f),
@@ -2204,9 +2236,10 @@ function syncCar(dt) {
     car.wheels[i].position.set(x, -(vc.wheelSuspensionLength(i) ?? 0.3), z);
     car.wheels[i].rotation.set(vc.wheelRotation(i) ?? 0, vc.wheelSteering(i) ?? 0, 0);
   });
-  car.trunkT += ((car.trunkOpen ? 1 : 0) - car.trunkT) * Math.min(1, dt * 5);
+  if (VAN.on) car.trunkT = clamp(car.trunkT + (car.trunkOpen ? dt : -dt) / 1.8, 0, 1); // the van's heavy door: 1.8 s, eased
+  else car.trunkT += ((car.trunkOpen ? 1 : 0) - car.trunkT) * Math.min(1, dt * 5);
   car.lid.rotation.x = car.trunkT * 1.25;
-  if (VAN.on) { VAN.door.rotation.x = car.trunkT * VAN.DOOR_OPEN; VAN.shut.setEnabled(!car.trunkOpen && car.trunkT < 0.3); VAN.ramp.setEnabled(car.trunkOpen && car.trunkT > 0.9);
+  if (VAN.on) { VAN.door.rotation.x = car.trunkT * car.trunkT * (3 - 2 * car.trunkT) * VAN.DOOR_OPEN; VAN.shut.setEnabled(!car.trunkOpen && car.trunkT < 0.3); VAN.ramp.setEnabled(car.trunkOpen && car.trunkT > 0.9);
     VAN.guns.pistol.visible = pistolAt === 'van'; VAN.guns.shotgun.visible = shotgunAt === 'van'; }
   car.bag.visible = car.bagIn;
   if (car.lightsShown !== car.lightsOn) car.setLights(car.lightsShown = car.lightsOn);
@@ -2326,13 +2359,32 @@ const dummy = new THREE.Object3D();
 const keys = {};
 let firstPerson = true, faceCam = false; // faceCam: third person, but from the front, looking at your face
 const $ = id => document.getElementById(id);
+// keybinds: the game's code reads the default key names (keys.KeyW, case 'KeyE'...); a pressed key is turned into the action it's bound to first
+const BINDABLE = [['KeyW', 'Forward / drive'], ['KeyS', 'Back / brake, reverse'], ['KeyA', 'Left / steer left'], ['KeyD', 'Right / steer right'], ['ShiftLeft', 'Sprint'],
+  ['Space', 'Handbrake'], ['KeyE', 'Use · inventory when nothing is near'], ['KeyF', 'Put in bag · second use'], ['KeyR', 'Reload'], ['KeyQ', 'Weapon wheel (hold)'],
+  ['KeyM', 'Map and jobs'], ['KeyV', 'Camera view'], ['KeyH', 'Headlights'], ['KeyG', 'Ragdoll yourself (testing)']];
+const RESERVED = new Set(['Escape', 'Enter', 'Slash', 'Tab', 'Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8', 'Digit9', 'MetaLeft', 'MetaRight']);
+let KEYMAP = new Map(); // pressed code -> action (a default code), or null when that key's action moved to another key
+function applyBinds(binds) {
+  KEYMAP = new Map();
+  for (const [d] of BINDABLE) if (binds[d] && binds[d] !== d) KEYMAP.set(d, null);
+  if (binds.ShiftLeft && binds.ShiftLeft !== 'ShiftLeft') KEYMAP.set('ShiftRight', null);
+  for (const [d] of BINDABLE) if (binds[d] && binds[d] !== d) KEYMAP.set(binds[d], d);
+}
+const mapKey = c => KEYMAP.has(c) ? KEYMAP.get(c) : c;
+const keyName = c => c.startsWith('Key') ? c.slice(3) : c.startsWith('Digit') ? c.slice(5) : c.startsWith('Numpad') ? 'Num ' + c.slice(6)
+  : { ShiftLeft: 'Shift', ShiftRight: 'R Shift', ControlLeft: 'Ctrl', ControlRight: 'R Ctrl', AltLeft: 'Alt', AltRight: 'R Alt', ArrowUp: 'Up', ArrowDown: 'Down',
+      ArrowLeft: 'Left', ArrowRight: 'Right', CapsLock: 'Caps', Backquote: '`', Minus: '-', Equal: '=', BracketLeft: '[', BracketRight: ']', Semicolon: ';',
+      Quote: "'", Backslash: '\\', Comma: ',', Period: '.' }[c] ?? c;
 addEventListener('keydown', e => {
   if (e.code === 'Space' || e.code === 'Tab') e.preventDefault(); // (Tab would move the browser's focus)
   if (uiEl === $('chatBox')) { if (e.code === 'Escape') closeUI(); return; } // typing: no game keys
-  if (uiEl) { if (!e.repeat) { if (e.code === 'Enter' && boardOpen) boardAction(); else if (['KeyE', 'KeyM', 'Escape'].includes(e.code) || (e.code === 'KeyB' && uiEl === $('workbench'))) closeUI(); } return; }
-  keys[e.code] = true;
+  if (e.target.tagName === 'INPUT') { if (e.code === 'Escape') closeUI(); else if (e.code === 'Enter') $('shop').querySelector('[data-deposit]')?.click(); return; } // the deposit amount
+  const code = mapKey(e.code); if (code === null) return; // (a key whose action was moved elsewhere does nothing)
+  if (uiEl) { if (!e.repeat) { if (code === 'Enter' && boardOpen) boardAction(); else if (['KeyE', 'KeyM', 'Escape'].includes(code) || (code === 'KeyB' && uiEl === $('workbench'))) closeUI(); } return; }
+  keys[code] = true;
   if (e.repeat) return;
-  switch (e.code) {
+  switch (code) {
     case 'KeyG': if (!inCar) player.ragdoll ? player.getUp() : player.goLimp(); break;
     case 'KeyU': chars.forEach(c => c.revive()); cctv.repair(); break;
     case 'KeyN': if (SANDBOX) lineUp(); break;
@@ -2344,13 +2396,13 @@ addEventListener('keydown', e => {
     case 'KeyB': { const it = interactable(); if (it?.bench) openWorkbench(it.bench); break; }
     case 'KeyF': { const it = interactable(); if (it?.alt) it.alt(); else if (it?.close) { car.trunkOpen = false; SFX.trunk(car.group.localToWorld(tP.copy(TRUNK)), true); } else bagIt(); break; }
     case 'Digit1': case 'Digit2': case 'Digit3': case 'Digit4': case 'Digit5': case 'Digit6': case 'Digit7': case 'Digit8': case 'Digit9': {
-      const n = +e.code.slice(5) - 1; if (WHEEL[n] && !wheel.open) { wheel.open = true; wheel.sel = n; closeWheel(true); } break; } // same as picking slot n on the wheel
+      const n = +code.slice(5) - 1; if (WHEEL[n] && !wheel.open) { wheel.open = true; wheel.sel = n; closeWheel(true); } break; } // same as picking slot n on the wheel
     case 'KeyQ': case 'Tab': openWheel(); break;
     case 'KeyR': startReload(); break;
-    case 'Enter': case 'Slash': e.preventDefault(); openChat(e.code === 'Slash' ? '/' : ''); break;
+    case 'Enter': case 'Slash': e.preventDefault(); openChat(code === 'Slash' ? '/' : ''); break;
   }
 });
-addEventListener('keyup', e => { keys[e.code] = false; if (e.code === 'KeyQ' || e.code === 'Tab') closeWheel(true); });
+addEventListener('keyup', e => { const code = mapKey(e.code); if (code === null) return; keys[code] = false; if (code === 'KeyQ' || code === 'Tab') closeWheel(true); });
 
 let camYaw = Math.PI / 2, camPitch = 0.1, lastLook = 0;
 
@@ -2482,6 +2534,25 @@ for (const [n, [y, z], k] of [['pistol', GUN_SLOT.pistol, 2.0], ['shotgun', GUN_
   };
   wallGuns[n] = mkCopy(y, z, k);
   benchWallGuns[n] = mkCopy(2.5, -72.0, k * 1.1);
+}
+// the gun board's pegs: two under each slot, where that gun's underside is (the slide and dust cover; the fore-end and the stock's wrist),
+// so the gun rests on them. Every slot gets the same pair, so the empty ones show where a gun would go.
+{ const FX = -43.7 + 0.045, PEG = mergeGeometries([new THREE.BoxGeometry(0.16, 0.014, 0.014).translate(0.08, -0.007, 0), new THREE.BoxGeometry(0.014, 0.035, 0.014).translate(0.153, 0.01, 0)]);
+  const at = [], v = V();
+  for (const [n, [y0, z0], rows, cols, at2] of [['pistol', GUN_SLOT.pistol, 4, 2, [0.12, 0.42]], ['shotgun', GUN_SLOT.shotgun, 4, 1, [0.22, 0.86]]]) {
+    const g = wallGuns[n]; g.position.x += FX + 0.012 - new THREE.Box3().setFromObject(g).min.x; g.updateMatrixWorld(true); // close to the board, on the pegs' length
+    const box = new THREE.Box3().setFromObject(g), len = box.max.z - box.min.z;
+    let lowZ = 0, lowY = 1e9; // the grip / stock end is the lowest point: the muzzle is the other end
+    const under = () => { let m = 1e9; g.traverse(o => { if (!o.geometry || !o.visible) return; const a = o.geometry.attributes.position; for (let i = 0; i < a.count; i += 1) { v.fromBufferAttribute(a, i).applyMatrix4(o.matrixWorld); if (v.y < lowY) { lowY = v.y; lowZ = v.z; } } }); return m; };
+    under(null);
+    const muzzle = lowZ > (box.min.z + box.max.z) / 2 ? box.min.z : box.max.z, dir = muzzle === box.min.z ? 1 : -1;
+    const cx = (box.min.x + box.max.x) / 2, ray = new THREE.Raycaster(new THREE.Vector3(), new THREE.Vector3(0, 1, 0));
+    const bottom = z => { ray.ray.origin.set(cx, box.min.y - 0.5, z); return ray.intersectObject(g, true).find(h => { for (let o = h.object; o && o !== g; o = o.parent) if (!o.visible) return false; return true; })?.point.y ?? box.min.y; }; // (hidden parts don't count) // the underside, straight up from below
+    const pegs = at2.map(f => { const z = muzzle + dir * f * len; return [bottom(z) - y0, z - z0]; }); // relative to the slot
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) for (const [dy, dz] of pegs) at.push([y0 - r * 0.62 + dy, z0 - c * 1.0 + dz]);
+  }
+  const m = new THREE.InstancedMesh(PEG, new THREE.MeshLambertMaterial({ color: 0x8f969d }), at.length), o = new THREE.Object3D();
+  at.forEach(([y, z], i) => { o.position.set(FX, y, z); o.updateMatrix(); m.setMatrixAt(i, o.matrix); }); scene.add(m); HIDE_INSIDE.push(m);
 }
 // 3D attachment meshes added in gun space to both the carried guns and the gun-wall display copies
 function buildGunMods(w, root, magParent, wall) {
@@ -2951,7 +3022,12 @@ const SFX = {
     SFX.click(pos, 1800);
     if (shut) { tone(pos, 0.6, { f: 75, f2: 40, dur: 0.2, delay: 0.02 }); hiss(pos, 0.35, { f: 700, f2: 150, dur: 0.16, delay: 0.02 }); }
   },
-  trunk(pos, shut) { shut ? SFX.door(pos, true) : (SFX.click(pos, 1500), hiss(pos, 0.12, { f: 400, f2: 900, dur: 0.4, at: 0.1 })); },
+  vanDoor(pos, shut) { // latch, a long hinge groan while it swings (1.8 s), then the heavy clang at the end
+    SFX.click(pos, 1200); hiss(pos, 0.3, { f: 1500, f2: 500, type: 'bandpass', q: 3, dur: 0.12 });
+    hiss(pos, 0.16, { f: shut ? 380 : 260, f2: shut ? 260 : 420, type: 'bandpass', q: 9, dur: 1.5, at: 0.3, delay: 0.1 });
+    tone(pos, 0.7, { f: 70, f2: 38, dur: 0.35, delay: 1.72 }); hiss(pos, 0.5, { f: 1100, f2: 180, dur: 0.4, delay: 1.72 });
+    hiss(pos, 0.18, { f: 2600, type: 'bandpass', q: 5, dur: 0.25, delay: 1.74 }); },
+  trunk(pos, shut) { if (VAN.on) return SFX.vanDoor(pos, shut); shut ? SFX.door(pos, true) : (SFX.click(pos, 1500), hiss(pos, 0.12, { f: 400, f2: 900, dur: 0.4, at: 0.1 })); },
   zip(pos) { for (let i = 0; i < 7; i++) hiss(pos, 0.22, { f: 2500 + i * 250, type: 'bandpass', q: 6, dur: 0.035, delay: i * 0.04 }); },
   cash(pos) { for (let i = 0; i < 5; i++) hiss(pos, 0.1, { f: 4000, type: 'highpass', dur: 0.05, delay: i * 0.06 + Math.random() * 0.03 }); },
   register(pos) { // drawer bangs out, bell rings
@@ -3570,6 +3646,11 @@ const saveGame = () => localStorage.setItem('heist.save', JSON.stringify(SAVE));
 SAVE.equip ??= { drill: false, duffels: 0 }; SAVE.caseGuns ??= []; SAVE.slots ??= { bag: [], case: [] }; if (SAVE.equip.drill === true || SAVE.equip.drill === 'bag') SAVE.equip.drill = 'case'; SAVE.guns ??= ['pistol']; SAVE.wall ??= ['pistol']; SAVE.cars ??= ['sedan']; SAVE.outfits ??= ['classic', 'black', 'crew']; SAVE.outfit ??= 'classic';
 SAVE.mods ??= { pistol: [], shotgun: [] }; SAVE.eq ??= { pistol: {}, shotgun: {} };
 for (const w of ['pistol', 'shotgun']) { SAVE.mods[w] ??= []; SAVE.eq[w] ??= {}; }
+SAVE.paint ??= {}; // the colour you picked for each car you own
+{ const OLD = { sedan_green: ['sedan', 0x3c5a46, 1500], sedan_red: ['sedan', 0x6b2a2e, 1500], sedan_white: ['sedan', 0xd4d6d8, 1500], sport_black: ['sport', 0x1a1b1e, 4500], sport_yellow: ['sport', 0xd9a92a, 4500] };
+  if (SAVE.cars.some(id => OLD[id])) { // cars used to be one per colour: keep one of each model, refund the rest
+    const keep = []; for (const id of SAVE.cars) { const [m, hex, back] = OLD[id] ?? [id]; if (keep.includes(m)) { SAVE.cash += back ?? 0; continue; } keep.push(m); if (hex != null) SAVE.paint[m] = hex; }
+    SAVE.car = OLD[SAVE.car]?.[0] ?? SAVE.car; SAVE.cars = keep; saveGame(); } }
 if (!SAVE.cars.includes(SAVE.car)) SAVE.car = SAVE.cars[0];
 const css = h => '#' + h.toString(16).padStart(6, '0');
 const swatch = (a, b = a) => `<span class="sw" style="background:linear-gradient(${css(a)} 55%, ${css(b)} 55%)"></span>`;
@@ -3623,16 +3704,27 @@ function wallGun(w) { // take a gun down (fully loaded) or hang it up
 
 // outfits: new colours for the robber's clothes; changing rebuilds each body part's mesh in the new colours
 const OUTFITS = [
-  { id: 'classic', name: 'Classic', price: 0, look: { jacket: 0x3b4250, pants: 0x2a2d33, vest: 0x1b1d21, mask: 0xece9e2, shirt: 0xd6d6d6 } },
-  { id: 'black', name: 'All black', price: 0, look: { jacket: 0x1d1e21, pants: 0x18191c, vest: 0x111214, mask: 0x26272a, shirt: 0x2a2b2e } },
-  { id: 'crew', name: 'Work crew', price: 0, look: { jacket: 0xd9822b, pants: 0x2f3a4a, vest: 0x2a2d31, mask: 0xece9e2, shirt: 0x8a8a88 } },
-  { id: 'olive', name: 'Olive drab', price: 600, look: { jacket: 0x4a5a3a, pants: 0x3a3a30, vest: 0x2a3022, mask: 0xc9c0a8, shirt: 0x6a6a58 } },
-  { id: 'track', name: 'Teal tracksuit', price: 900, look: { jacket: 0x2f5f63, pants: 0x2f5f63, vest: 0x1b1d21, mask: 0xece9e2, shirt: 0xf0f0ee } },
-  { id: 'navy', name: 'Navy suit', price: 1500, look: { jacket: 0x1f2a44, pants: 0x1f2a44, vest: 0x161b26, mask: 0xd9d4c8, shirt: 0xe8e6e0 } },
+  { id: 'classic', name: 'Classic', price: 0, look: { jacket: 0x3b4250, pants: 0x2a2d33, vest: 0x1b1d21, shirt: 0xd6d6d6 } },
+  { id: 'black', name: 'All black', price: 0, look: { jacket: 0x1d1e21, pants: 0x18191c, vest: 0x111214, shirt: 0x2a2b2e } },
 ];
+// masks: bought apart from the clothes, any mask with any outfit
+const MASKS = [
+  { id: 'white', name: 'White mask', color: 0xece9e2, price: 0, sub: 'Plain white.' },
+  { id: 'smoke', name: 'Smoke grey mask', color: 0x8d9298, price: 0, sub: 'Mid grey: stands out from black clothes.' },
+  { id: 'bone', name: 'Bone mask', color: 0xcfc3a3, price: 400, sub: 'Old ivory.' },
+  { id: 'red', name: 'Red mask', color: 0x9a2d2d, price: 700, sub: 'Deep red.' },
+  { id: 'blue', name: 'Blue mask', color: 0x2f62d6, price: 700, sub: 'Bright blue.' },
+  { id: 'gold', name: 'Gold mask', color: 0xc9a23a, price: 1500, sub: 'Gold paint.' },
+];
+{ const BACK = { olive: 600, track: 900, navy: 1500 }; // outfits taken out of the shop: refund any you bought
+  for (const id of SAVE.outfits) SAVE.cash += BACK[id] ?? 0; // (saved straight away, so it's paid once)
+  if (SAVE.outfits.some(id => BACK[id] || id === 'crew')) { SAVE.outfits = ['classic', 'black']; if (!SAVE.outfits.includes(SAVE.outfit)) SAVE.outfit = 'classic'; saveGame(); } }
+SAVE.masks ??= ['white', 'smoke']; SAVE.mask ??= 'white';
+const maskColor = () => (MASKS.find(m => m.id === SAVE.mask) ?? MASKS[0]).color;
+function wearMask(id) { SAVE.mask = id; wearOutfit(SAVE.outfit); }
 function wearOutfit(id) {
   const o = OUTFITS.find(o => o.id === id); if (!o) return;
-  Object.assign(PLAYER_LOOK, o.look); SAVE.outfit = id; saveGame();
+  Object.assign(PLAYER_LOOK, o.look, { mask: maskColor() }); SAVE.outfit = id; saveGame();
   for (const P of player.list) {
     const m = PEOPLE[PLAYER_LOOK.model] ? dressGLB(P.name, PLAYER_LOOK, PEOPLE[PLAYER_LOOK.model]) : dress(P.name, PLAYER_LOOK);
     P.g.geometry.dispose(); P.g.geometry = m.geometry;
@@ -3646,7 +3738,7 @@ const BAG_AT = car.bag.position.clone();
 // colliders, wheels and seat for the van's (setVan). The back is a room you walk into up the rear door, which drops
 // down into a ramp: the gun rack on the driver's side, bag shelves on the other. Van frame = the car frame (+z forward,
 // +x the driver's side, origin at wheel-mount height; the ground is ~0.71 m down)
-const VAN = { on: false, FLOOR: 0.36, DOOR_OPEN: -2.27, DL: 1.66, group: null, door: null, cols: [], shut: null, ramp: null, guns: {}, parts: [] };
+const VAN = { on: false, FLOOR: 0.36, DOOR_OPEN: -(Math.PI / 2 + Math.asin(1.07 / 1.84)), DL: 1.84, group: null, door: null, cols: [], shut: null, ramp: null, guns: {}, parts: [] };
 const SEDAN_WHEELS = WHEELS.map(w => [...w]), VAN_WHEELS = [[1.0, 2.2], [-1.0, 2.2], [1.0, -2.05], [-1.0, -2.05]], VAN_WR = 0.44;
 const CABIN = new THREE.PointLight(0xffe7c4, 0, 3.2, 1.2); car.group.add(CABIN);
 const SEDAN_SEAT = SEAT.clone(), VAN_SEAT = new THREE.Vector3(0.5, -0.15, 1.1);   // feet, so the pelvis sits on the cushion (0.8 up)
@@ -3656,6 +3748,7 @@ const SEDAN_STEER = car.steerPivot?.position.clone();
   const rb = (w, h, d, r, x, y, z, col) => P.push(G(new RoundedBoxGeometry(w, h, d, 2, r).translate(x, y, z), col));
   const bx_ = (x0, y0, z0, x1, y1, z1, col, to = P) => to.push(G(new THREE.BoxGeometry(Math.abs(x1 - x0), Math.abs(y1 - y0), Math.abs(z1 - z0)).translate((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), col));
   const quad = (a, b, c, d) => { const g = new THREE.BufferGeometry().setFromPoints([a, b, c, a, c, d].map(p => new THREE.Vector3(...p))); g.computeVertexNormals(); GL.push(g); };
+  if (!VAN_GLB) { // (the code-built outside: only if van.glb is missing)
   // the floor pan, the frame under it, skirts between the wheels, arches over them, bumpers
   rb(2.34, 0.16, 6.3, 0.05, 0, 0.28, 0, body);
   for (const s of [-1, 1]) { bx_(s * 0.5, -0.12, -3.0, s * 0.72, 0.2, 3.0, trim); rb(0.08, 0.42, 2.85, 0.03, s * 1.12, 0.04, 0.05, trim); bx_(s * 1.17, 0.1, 0.9, s * 1.32, 0.15, 1.58, trim); }
@@ -3667,14 +3760,16 @@ const SEDAN_STEER = car.steerPivot?.position.clone();
   for (const s of [-1, 1]) bx_(s * 0.76, 0.72, 3.18, s * 1.1, 0.98, 3.215, 0x1a1c1f);
   // the cab: door panels to the waist, dashboard, the windscreen's pillars, the bulkhead behind the seats
   for (const s of [-1, 1]) { rb(0.08, 0.96, 1.07, 0.03, s * 1.13, 0.84, 1.375, body); P.push(G(new THREE.BoxGeometry(0.1, 1.22, 0.1).rotateX(-0.519).translate(s * 1.12, 1.775, 1.6), body));
-    bx_(s * 1.15, 0.95, 1.1, s * 1.18, 0.99, 1.3, 0x55595e); bx_(s * 1.17, 1.5, 1.82, s * 1.34, 1.54, 1.86, trim); rb(0.05, 0.24, 0.16, 0.02, s * 1.36, 1.55, 1.84, trim); } // handles, mirrors
-  bx_(-1.09, 0.9, 1.72, 1.09, 1.28, 1.92, 0x1c1e21); bx_(-1.17, 0.36, 0.79, 1.17, 2.3, 0.87, body);
+    bx_(s * 1.15, 0.95, 1.1, s * 1.18, 0.99, 1.3, 0x55595e); } // handles
+  bx_(-1.17, 0.36, 0.79, 1.17, 2.3, 0.87, body);
+  }
+  bx_(-1.09, 0.9, 1.72, 1.09, 1.28, 1.92, 0x1c1e21); // the dashboard
   for (const s of [-1, 1]) { rb(0.5, 0.12, 0.5, 0.04, s * 0.5, 0.74, 1.2, 0x1e2023); rb(0.5, 0.72, 0.1, 0.04, s * 0.5, 1.16, 0.95, 0x1e2023); bx_(s * 0.5 - 0.06, 0.36, 1.14, s * 0.5 + 0.06, 0.68, 1.26, trim); }
   bx_(-0.18, 0.36, 1.0, 0.18, 0.86, 1.6, 0x1a1c1f);                                                                        // console
   // the cargo box: walls, roof, rear posts, the header over the door; small armored windows down the sides
-  for (const s of [-1, 1]) { rb(0.1, 1.94, 4.0, 0.03, s * 1.12, 1.33, -1.15, body); bx_(s * 0.88, 0.36, -3.17, s * 1.17, 2.3, -3.03, body);
+  if (!VAN_GLB) for (const s of [-1, 1]) { rb(0.1, 1.94, 4.0, 0.03, s * 1.12, 1.33, -1.15, body); bx_(s * 0.88, 0.36, -3.17, s * 1.17, 2.3, -3.03, body);
     for (const z of [-2.3, -0.9]) bx_(s * 1.168, 1.55, z - 0.26, s * 1.18, 1.8, z + 0.26, 0x0c0e10); bx_(s * 0.95, 0.9, -3.18, s * 1.1, 1.25, -3.165, 0x5a1012); }
-  bx_(-0.88, 2.12, -3.17, 0.88, 2.3, -3.03, body); rb(2.34, 0.14, 4.5, 0.07, 0, 2.37, -0.9, body);
+  if (!VAN_GLB) { bx_(-0.88, 2.12, -3.17, 0.88, 2.3, -3.03, body); rb(2.34, 0.14, 4.5, 0.07, 0, 2.37, -0.9, body); }
   // inside: a ribbed floor, pale liners, a ceiling light; the gun rack (driver's side) and steel shelves for the bags
   bx_(-1.07, 0.36, -3.03, 1.07, 0.37, 0.79, 0x2e3236); for (let z = -2.9; z < 0.7; z += 0.3) bx_(-1.0, 0.37, z, 1.0, 0.378, z + 0.04, 0x3a3f44);
   for (const s of [-1, 1]) bx_(s * 1.06, 0.37, -3.03, s * 1.07, 2.29, 0.79, liner); bx_(-1.07, 2.28, -3.03, 1.07, 2.29, 0.79, 0x5d6369);
@@ -3683,19 +3778,20 @@ const SEDAN_STEER = car.steerPivot?.position.clone();
   for (const z of [-2.95, -1.85, -0.75]) for (const x of [-1.04, -0.64]) bx_(x - 0.02, 0.37, z - 0.02, x + 0.02, 2.2, z + 0.02, 0x6a7077);
   for (const y of [0.75, 1.3, 1.85]) { bx_(-1.06, y, -2.97, -0.62, y + 0.03, -0.73, 0x6a7077); bx_(-0.64, y + 0.03, -2.97, -0.62, y + 0.08, -0.73, 0x6a7077); }
   // the glass: cab side windows and the windscreen
-  for (const s of [-1, 1]) quad([s * 1.165, 1.3, 0.87], [s * 1.165, 1.3, 1.9], [s * 1.165, 2.3, 1.3], [s * 1.165, 2.3, 0.87]);
-  quad([-1.08, 1.27, 1.9], [1.08, 1.27, 1.9], [1.08, 2.3, 1.3], [-1.08, 2.3, 1.3]);
+  if (!VAN_GLB) { for (const s of [-1, 1]) quad([s * 1.165, 1.3, 0.87], [s * 1.165, 1.3, 1.9], [s * 1.165, 2.3, 1.3], [s * 1.165, 2.3, 0.87]);
+    quad([-1.08, 1.27, 1.9], [1.08, 1.27, 1.9], [1.08, 2.3, 1.3], [-1.08, 2.3, 1.3]); }
   const mat = new THREE.MeshLambertMaterial({ vertexColors: true }), g = new THREE.Group();
-  const shell = new THREE.Mesh(mergeGeometries(P), mat), glass = new THREE.Mesh(mergeGeometries(GL), CAR_GLASS);
+  const shell = new THREE.Mesh(mergeGeometries(P), mat), glass = new THREE.Mesh(VAN_GLB ? merge(glbParts(VAN_GLB.scene, 'glass')) : mergeGeometries(GL), CAR_GLASS);
+  const outside = VAN_GLB ? new THREE.Mesh(merge(glbParts(VAN_GLB.scene, 'body')), mat) : new THREE.Group();
   const dome = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.02, 1.6), new THREE.MeshBasicMaterial({ color: 0xe6edf4 })); dome.position.set(0, 2.27, -1.2);
   // the rear door: hinged at the floor's back edge, grey with dark grooves on both faces (they're the ramp's tread)
   const D = [], dpiv = new THREE.Group(); dpiv.position.set(0, VAN.FLOOR, -3.15);
   bx_(-0.86, 0, -0.07, 0.86, VAN.DL, 0, door, D); for (let k = 0; k < 9; k++) for (const z of [-0.078, 0.008]) bx_(-0.8, 0.12 + k * 0.17, z, 0.8, 0.15 + k * 0.17, z + 0.012, groove, D);
   bx_(-0.12, 0.9, -0.09, 0.12, 0.94, -0.07, 0x9aa0a6, D);
-  dpiv.add(new THREE.Mesh(mergeGeometries(D), mat));
-  g.add(shell, glass, dome, dpiv); g.visible = false; car.group.add(g);
+  dpiv.add(new THREE.Mesh(VAN_GLB ? merge(glbParts(VAN_GLB.scene, 'door')) : mergeGeometries(D), mat));
+  g.add(outside, shell, glass, dome, dpiv); g.visible = false; car.group.add(g);
   VAN.light = new THREE.PointLight(0xe6edf4, 0, 6, 1.5); VAN.light.position.set(0, 2.1, -1.2); car.group.add(VAN.light); // the back's ceiling light (always there, off unless it's the van: the light count never changes)
-  VAN.group = g; VAN.door = dpiv; VAN.parts = [shell, glass, dome]; VAN.mat = mat; VAN.doorGeo = dpiv.children[0].geometry;
+  VAN.group = g; VAN.door = dpiv; VAN.parts = [outside, shell, glass, dome]; VAN.mat = mat; VAN.doorGeo = dpiv.children[0].geometry;
   // the rack's guns: one copy of each, shown while it's racked in the van
   for (const [n, y, z] of [['pistol', 1.62, -2.3], ['shotgun', 1.42, -1.3]]) {
     const k = new THREE.Group(), u = guns[n].userData;
@@ -3757,15 +3853,13 @@ function vanGun(w) {
 }
 const CARS = [
   { id: 'sedan', name: 'Sedan', paint: 0x2d3e55, power: 1, price: 0 },
-  { id: 'sedan_green', name: 'Sedan · forest green', paint: 0x3c5a46, power: 1, price: 1500 },
-  { id: 'sedan_red', name: 'Sedan · maroon', paint: 0x6b2a2e, power: 1, price: 1500 },
-  { id: 'sedan_white', name: 'Sedan · white', paint: 0xd4d6d8, power: 1, price: 1500 },
-  { id: 'sport_black', name: 'Sedan Sport · black', paint: 0x1a1b1e, power: 1.35, price: 4500 },
-  { id: 'sport_yellow', name: 'Sedan Sport · yellow', paint: 0xd9a92a, power: 1.35, price: 4500 },
+  { id: 'sport', name: 'Sedan Sport', paint: 0x1a1b1e, power: 1.35, price: 4500 },
   { id: 'van', name: 'Armored van', paint: 0x2b3035, power: 1.05, price: 8000, van: true },
 ];
 const BAY_ORDER = [3, 7, 2, 6, 1, 5, 0, 4]; // the bay for your 1st, 2nd... car: nearest the door first
-const carDef = id => CARS.find(c => c.id === id) ?? CARS[0];
+const PAINTS = [[0x2d3e55, 'Navy'], [0x1a1b1e, 'Black'], [0x8d9399, 'Silver'], [0xd4d6d8, 'White'], [0x6b2a2e, 'Maroon'], [0x3c5a46, 'Forest green'], [0xd9a92a, 'Yellow']]; // (the van keeps its armour grey)
+const carDef = id => { const d = CARS.find(c => c.id === id) ?? CARS[0]; return SAVE.paint[d.id] != null ? { ...d, paint: SAVE.paint[d.id] } : d; };
+const shopPaint = {}; // the colour picked in the shop for a car not bought yet
 const bayIdx = id => BAY_ORDER[Math.max(0, SAVE.cars.indexOf(id))];
 const BODY = car.group.children[0], GLASS_M = car.group.children.find(m => m.material === CAR_GLASS), LID = car.lid?.children[0];
 const paintMask = geo => { // which vertices are paint (the body's own colour)
@@ -3789,12 +3883,12 @@ function makeSpoiler() {
   return g;
 }
 const SPOILER = LID ? makeSpoiler() : null; if (SPOILER) car.lid.add(SPOILER);
-const parked = [], VAN_REST_Y = 0.66; // the van's height at rest (its origin above the ground)
+const parked = [], VAN_REST_Y = 0.66, VAN_OUT = 0.75; // VAN_OUT: the van sits this far out from the wall (it's longer than the sedan) // the van's height at rest (its origin above the ground)
 function makeParked(i) {
   const [x, z, s] = BAYS[i], g = new THREE.Group(), body = new THREE.Mesh(BODY.geometry.clone(), BODY.material);
   g.add(body); if (GLASS_M) g.add(GLASS_M.clone(false));
   let lid = null, sp = null; if (LID) { lid = new THREE.Mesh(LID.geometry.clone(), LID.material); lid.position.copy(car.lid.position); sp = makeSpoiler(); lid.add(sp); g.add(lid); }
-  if (car.steerPivot) g.add(car.steerPivot.clone(true));
+  if (car.steerPivot) { const w = car.steerPivot.clone(true); if (SEDAN_STEER) w.position.copy(SEDAN_STEER); g.add(w); } // (the live one moves when you drive the van)
   SEDAN_WHEELS.forEach(([wx, wz]) => { const w = new THREE.Mesh(WHEEL_GEO, MAT); w.rotation.order = 'YXZ'; w.position.set(wx, -0.3, wz); g.add(w); });
   g.position.set(x, car.restY + 0.1, z); g.rotation.y = s > 0 ? Math.PI : 0; scene.add(g); g.updateMatrixWorld(true); // (the hideout's floor is 10 cm up)
   const sed = new THREE.Group(); sed.add(...g.children); g.add(sed); // the sedan's parts; a van is built if one's parked here
@@ -3810,7 +3904,7 @@ function refreshGarage() {
         const isVan = !!carDef(id).van; p.id = id;
         if (isVan && !p.van) { p.van = VAN.makeVisual(); p.g.add(p.van); }
         p.sed.visible = !isVan; if (p.van) p.van.visible = isVan;
-        p.g.position.y = isVan ? VAN_REST_Y + 0.1 : car.restY + 0.1; p.g.rotation.y = (BAYS[i][2] > 0) !== isVan ? Math.PI : 0; // a van parks nose first, its ramp to the lane
+        p.g.position.y = isVan ? VAN_REST_Y + 0.1 : car.restY + 0.1; p.g.position.z = BAYS[i][1] - (isVan ? BAYS[i][2] * VAN_OUT : 0); p.g.rotation.y = (BAYS[i][2] > 0) !== isVan ? Math.PI : 0; // a van parks nose first, its ramp to the lane
         if (!isVan) { paint(p.body, p.lid, carDef(id).paint); if (p.sp) p.sp.visible = carDef(id).power > 1; }
         if (p.col) { world.removeCollider(p.col, false); p.col = null; }
         p.g.updateMatrixWorld(true); p.box = new THREE.Box3().setFromObject(isVan ? p.van : p.sed);
@@ -3821,7 +3915,7 @@ function refreshGarage() {
 }
 function homeCar() { // the car you drive, back in its own bay (backed in, nose to the lane; the van nose first, its ramp to the lane)
   const [x, z, s] = BAYS[bayIdx(SAVE.car)]; setVan(!!carDef(SAVE.car).van);
-  chassis.setTranslation({ x, y: VAN.on ? 1.0 : 0.82, z }, true); chassis.setRotation((s > 0) !== VAN.on ? { x: 0, y: 1, z: 0, w: 0 } : { x: 0, y: 0, z: 0, w: 1 }, true);
+  chassis.setTranslation({ x, y: VAN.on ? 1.0 : 0.82, z: z - (VAN.on ? s * VAN_OUT : 0) }, true); chassis.setRotation((s > 0) !== VAN.on ? { x: 0, y: 1, z: 0, w: 0 } : { x: 0, y: 0, z: 0, w: 1 }, true);
   chassis.setLinvel({ x: 0, y: 0, z: 0 }, true); chassis.setAngvel({ x: 0, y: 0, z: 0 }, true);
   car.trunkOpen = false; if (!VAN.on) paint(BODY, LID, carDef(SAVE.car).paint); carPower = carDef(SAVE.car).power; if (SPOILER) SPOILER.visible = carPower > 1; refreshGarage();
 }
@@ -3894,6 +3988,11 @@ function gunThumb(id) {
   g.rotation.set(0.06, -Math.PI / 2, 0); // barrel to the right, slight top-down angle
   return g;
 }
+function maskThumb(m) { // just the head, in that mask
+  const c = new Char({ ...PLAYER_LOOK, mask: m.color }, 0, 0, false); c.root.removeFromParent();
+  const h = c.parts.head.g; h.position.set(0, 0, 0); h.rotation.set(0, 0, 0); return h;
+}
+const carPaintOf = id => SAVE.cars.includes(id) ? carDef(id).paint : shopPaint[id] ?? CARS.find(c => c.id === id).paint, carKey = id => `car:${id}:${carPaintOf(id)}`;
 function fitThumb(o) {
   const c = new Char({ ...PLAYER_LOOK, ...o.look }, 0, 0, false);
   c.root.rotation.set(0, 0, 0); c.root.position.set(0, 0, 0); c.root.updateMatrixWorld(true);
@@ -3901,7 +4000,8 @@ function fitThumb(o) {
 }
 function thumbFor(key) {
   const [kind, id] = key.split(':');
-  if (kind === 'car') return thumb(key, () => carThumb(CARS.find(c => c.id === id)), new THREE.Vector3(1.15, 0.55, 1.5), 1.1);
+  if (kind === 'car') return thumb(key, () => carThumb({ ...CARS.find(c => c.id === id), ...(key.split(':')[2] ? { paint: +key.split(':')[2] } : {}) }), new THREE.Vector3(1.15, 0.55, 1.5), 1.1);
+  if (kind === 'mask') return thumb(key, () => maskThumb(MASKS.find(m => m.id === id)), new THREE.Vector3(0.35, 0.1, 1), 1.15);
   if (kind === 'gun') return thumb(key, () => gunThumb(id), new THREE.Vector3(0.28, 0.34, 1), 1.02);
   if (kind === 'eq') return thumb(key, () => id === 'drill' ? makeDrill() : new THREE.Mesh(BAG_GEO, car.bag.material), new THREE.Vector3(0.5, 0.45, 1), 1.15);
   return thumb(key, () => fitThumb(OUTFITS.find(o => o.id === id)), new THREE.Vector3(0.2, 0.38, 1), 1.02);
@@ -3909,9 +4009,10 @@ function thumbFor(key) {
 function prewarmThumbs() {
   if (!THUMB.renderer) return;
   LOAD.note('Stocking the shop…');
-  for (const c of CARS) thumbFor('car:' + c.id);
+  for (const c of CARS) thumbFor(carKey(c.id));
   for (const g of GUN_SHOP) thumbFor('gun:' + g.id);
   for (const o of OUTFITS) thumbFor('fit:' + o.id);
+  for (const m of MASKS) thumbFor('mask:' + m.id);
 }
 // flat SVG fallbacks, used only if this browser can't make a second WebGL context
 function carSvg(c) {
@@ -3935,9 +4036,9 @@ function statRow(label, v, max, text) {
 }
 function logBank(what, amt) { (SAVE.ledger ??= []).unshift([Date.now(), what, amt]); SAVE.ledger.length = Math.min(SAVE.ledger.length, 14); } // the Bank app's activity list
 function canBankNow() { return SAVE.stash > 0; }
-function depositLoot() {
-  const got = SAVE.stash; if (!got) return;
-  SAVE.stash = 0; SAVE.cash += got; if (SAVE.cheatMoney) SAVE.realCash += got; logBank('Stash deposited', got);
+function depositLoot(n = SAVE.stash) { // n: how much of the stash to bank (all of it by default)
+  const got = Math.min(SAVE.stash, Math.floor(n)); if (!(got > 0)) return;
+  SAVE.stash -= got; SAVE.cash += got; if (SAVE.cheatMoney) SAVE.realCash += got; logBank('Stash deposited', got);
   saveGame(); syncStash(); renderShop(); SFX.cash(player.root.position);
   banner('CASH DEPOSITED', `$${got.toLocaleString()} banked`);
 }
@@ -3952,7 +4053,8 @@ function bankBody() {
   const log = `<div class="pcLog"><small>ACTIVITY</small>${L.length ? L.map(([t, w, a]) => `<div><span>${when(t)}</span>${esc(w)}<b class="${a < 0 ? 'out' : ''}">${a < 0 ? '&minus;' : '+'}${$$(Math.abs(a))}</b></div>`).join('') : '<p>Nothing yet.</p>'}</div>`;
   return `<div class="pcBank"><div><div class="pcBig"><small>IN THE STASH</small>${$$(st)}</div>`
     + `<div class="pcRows"><div>Bank balance<b>${$$(SAVE.cash)}</b></div><div>In the duffel<b>${$$(loot)}</b></div><div>Jobs done<b>${SAVE.jobs}</b></div></div>`
-    + `<button class="pcBtn go" data-deposit${st ? '' : ' disabled'}>${st ? 'Deposit the stash' : 'Nothing to deposit'}</button>`
+    + (st ? `<div class="pcDep"><span>$</span><input id="depAmt" inputmode="numeric" autocomplete="off" value="${st}"><button class="pcBtn" data-depall>All</button></div><button class="pcBtn go" data-deposit>Deposit</button>`
+      : '<button class="pcBtn go" disabled>Nothing to deposit</button>')
     + `<p>${st ? 'The stash is the cash on the equipment table. Deposit it into your bank balance.' : loot > 0 ? 'Put the duffel on the equipment table first: its cash goes in the stash.' : 'Rob the gas station, bring the duffel home and put it on the equipment table. Then bank the stash here.'}</p></div>${log}</div>`;
 }
 function renderShop() {
@@ -3964,18 +4066,22 @@ function renderShop() {
     + `<div class="pcBuy"><b${price ? '' : ' class="free"'}>${price ? $$(price) : 'Free'}</b>`
     + (owned ? '<button class="pcBtn" disabled>Owned</button>' : `<button class="pcBtn" data-buy="${key}"${SAVE.cash < price || noRoom ? ' disabled' : ''}>${noRoom ? 'Garage full' : SAVE.cash < price ? 'Not enough' : 'Buy'}</button>`) + '</div></div>';
   const lists = {
-    cars: CARS.map(c => row('car:' + c.id, pic('car:' + c.id, carSvg(c)), SAVE.car === c.id ? 'Driving' : SAVE.cars.includes(c.id) ? 'In garage' : '', c.name,
+    cars: CARS.map(c => row('car:' + c.id, pic(carKey(c.id), carSvg({ ...c, paint: carPaintOf(c.id) })), SAVE.car === c.id ? 'Driving' : SAVE.cars.includes(c.id) ? 'In garage' : '', c.name,
       c.van ? 'Armored, seats the crew. Gun rack and bag shelves in the back, a ramp door.' : c.power > 1 ? 'Tuned engine and a rear spoiler: quicker, higher top speed.' : 'Stock engine. Quiet, blends in.',
-      stat('Top speed', Math.round(32 * c.power * 3.6) + ' km/h') + stat('Acceleration', c.van ? 'Heavy' : c.power > 1 ? 'Sport' : 'Stock'), c.price, SAVE.cars.includes(c.id), full)),
+      stat('Top speed', Math.round(32 * c.power * 3.6) + ' km/h') + stat('Acceleration', c.van ? 'Heavy' : c.power > 1 ? 'Sport' : 'Stock')
+        + (c.van ? '' : `<div class="pcPaints">${SAVE.cars.includes(c.id) ? 'Repaint' : 'Colour'}${PAINTS.map(([h, n]) => `<button class="pcSw${carPaintOf(c.id) === h ? ' on' : ''}" data-paint="${c.id}:${h}" title="${n}" style="background:${css(h)}"></button>`).join('')}</div>`),
+      c.price, SAVE.cars.includes(c.id), full)),
     guns: GUN_SHOP.map(g => { const B = BASE_WEAPONS[g.id], W = WEAPONS[g.id], dmg = B.dmg * (W.pellets ?? 1);
       return row('gun:' + g.id, pic('gun:' + g.id, gunSvg(g.id)), SAVE.guns.includes(g.id) ? 'Owned' : '', g.name, g.sub + '. Goes up on the gun wall.',
         stat('Damage', Math.round(dmg)) + stat('Rate', (1000 / B.rate).toFixed(1) + '/s') + stat('Mag', B.cap) + stat('Range', B.range + ' m'), g.price, SAVE.guns.includes(g.id), false); }),
-    fits: OUTFITS.map(o => row('fit:' + o.id, pic('fit:' + o.id, fitSvg(o)), SAVE.outfit === o.id ? 'Wearing' : SAVE.outfits.includes(o.id) ? 'In locker' : '', o.name, 'Jacket, pants and mask. Hangs in the locker room.',
-      ['jacket', 'pants', 'mask'].map(k => `<span class="pcChip" style="background:${css(o.look[k])}"></span>`).join(''), o.price, SAVE.outfits.includes(o.id), false)),
+    fits: OUTFITS.map(o => row('fit:' + o.id, pic('fit:' + o.id, fitSvg(o)), SAVE.outfit === o.id ? 'Wearing' : SAVE.outfits.includes(o.id) ? 'In locker' : '', o.name, 'Jacket and pants. Hangs in the locker room.',
+      ['jacket', 'vest', 'pants'].map(k => `<span class="pcChip" style="background:${css(o.look[k])}"></span>`).join(''), o.price, SAVE.outfits.includes(o.id), false)),
+    masks: MASKS.map(m => row('mask:' + m.id, pic('mask:' + m.id, swatch(m.color)), SAVE.mask === m.id ? 'Wearing' : SAVE.masks.includes(m.id) ? 'In locker' : '', m.name, m.sub + ' Goes with any outfit.',
+      `<span class="pcChip" style="background:${css(m.color)}"></span>`, m.price, SAVE.masks.includes(m.id), false)),
     equip: EQUIP.map(e => { const n = eqOwned(e.id); return row('eq:' + e.id, pic('eq:' + e.id, BAG_SVG), e.max ? (n ? `${n} owned` : '') : n ? 'Owned' : '', e.name, e.sub + ' Goes in the road case.', '', e.price, n >= (e.max ?? 1), false); }),
   };
-  const NAV = { cars: 'Vehicles', guns: 'Weapons', fits: 'Clothing', equip: 'Equipment' };
-  const FOOT = { cars: `Cars are delivered to your garage · ${SAVE.cars.length} of ${BAYS.length} bays used`, guns: 'Guns are delivered to the gun wall', fits: 'Clothes are delivered to the locker room', equip: 'Gear is delivered to the road case' };
+  const NAV = { cars: 'Vehicles', guns: 'Weapons', fits: 'Clothing', masks: 'Masks', equip: 'Equipment' };
+  const FOOT = { cars: `Cars are delivered to your garage · ${SAVE.cars.length} of ${BAYS.length} bays used`, guns: 'Guns are delivered to the gun wall', fits: 'Clothes are delivered to the locker room', masks: 'Masks are delivered to the locker room', equip: 'Gear is delivered to the road case' };
   const isBank = shopTab === 'bank', isShop = !!NAV[shopTab];
   const title = name => `<div class="pcTitle">${name}<em>BALANCE<b>${$$(SAVE.cash)}</b></em><button data-tab="desk" title="Close">&times;</button></div>`;
   const win = isBank ? `<div class="pcWin">${title('BANK')}<div class="pcBody">${bankBody()}</div></div>`
@@ -3989,26 +4095,37 @@ function renderShop() {
 }
 prewarmThumbs();
 function buy(key) {
-  const [kind, id] = key.split(':'), item = (kind === 'car' ? CARS : kind === 'gun' ? GUN_SHOP : kind === 'eq' ? EQUIP : OUTFITS).find(o => o.id === id);
+  const [kind, id] = key.split(':'), item = (kind === 'car' ? CARS : kind === 'gun' ? GUN_SHOP : kind === 'eq' ? EQUIP : kind === 'mask' ? MASKS : OUTFITS).find(o => o.id === id);
   if (!item || SAVE.cash < item.price || (kind === 'eq' && eqOwned(id) >= (item.max ?? 1))) return;
   SAVE.cash -= item.price; if (item.price) logBank(item.name, -item.price);
-  if (kind === 'car') { SAVE.cars.push(id); refreshGarage(); say(null, `${item.name} in bay ${bayIdx(id) + 1}.`); }
+  if (kind === 'car') { SAVE.cars.push(id); if (!item.van) SAVE.paint[id] = carPaintOf(id); refreshGarage(); say(null, `${item.name} in bay ${bayIdx(id) + 1}.`); }
   if (kind === 'gun') {
     if (!SAVE.guns.includes(id)) SAVE.guns.push(id);
     if (!SAVE.wall.includes(id)) SAVE.wall.push(id);
     setGunAt(id, 'wall'); say(null, `${item.name} on gun board.`);
   }
   if (kind === 'fit') { SAVE.outfits.push(id); say(null, `${item.name} in locker.`); }
+  if (kind === 'mask') { SAVE.masks.push(id); say(null, `${item.name} in locker.`); }
   if (kind === 'eq') { if (id === 'drill') SAVE.equip.drill = 'case'; else SAVE.equip.duffels++; syncGear(); say(null, `${item.name} in road case.`); }
   saveGame(); drawBoard(); SFX.cash(player.root.position); renderShop();
 }
 $('shop').addEventListener('click', e => {
   const t = e.target.closest('[data-tab]'); if (t) { shopTab = t.dataset.tab; renderShop(); return; }
-  const d = e.target.closest('[data-deposit]'); if (d && !d.disabled) { depositLoot(); return; }
+  if (e.target.closest('[data-depall]')) { $('depAmt').value = SAVE.stash; return; }
+  const d = e.target.closest('[data-deposit]'); if (d && !d.disabled) { const n = +$('depAmt').value.replace(/\D/g, ''); if (n > 0) depositLoot(n); else $('depAmt').focus(); return; }
+  const pt = e.target.closest('[data-paint]'); if (pt) { repaint(...pt.dataset.paint.split(':')); return; }
   const b = e.target.closest('[data-buy]'); if (b && !b.disabled) buy(b.dataset.buy);
 });
+function repaint(id, hex) { // pick a colour: before buying it's just the choice; on a car you own it's a free respray
+  hex = +hex; if (!SAVE.cars.includes(id)) { shopPaint[id] = hex; return renderShop(); }
+  SAVE.paint[id] = hex; saveGame();
+  if (SAVE.car === id && !VAN.on) paint(BODY, LID, hex);
+  for (const p of parked) if (p?.id === id) p.id = null; // (makes refreshGarage paint it again)
+  refreshGarage(); SFX.zip(player.root.position); renderShop();
+}
+$('shop').addEventListener('input', e => { if (e.target.id === 'depAmt') { const v = e.target.value.replace(/\D/g, ''); e.target.value = v && Math.min(+v, SAVE.stash); } });
 function openShop() { shopTab = 'desk'; renderShop(); openUI($('shop')); }
-if (location.search.includes('debug')) window.__hc = { get rl() { return rl; }, set timeScale(v) { timeScale = v; }, get lockerDoor() { return lockerDoor; }, openCase, openInv, invPut, invHas, enterCar, get npcs() { return npcs; }, wallGun, get CABIN() { return CABIN; }, set camYaw(v) { camYaw = v; }, set camPitch(v) { camPitch = v; }, get bagOnTable() { return bagOnTable; }, get uiEl() { return uiEl; }, closeUI, openShop, renderShop, depositLoot, canBankNow, SAVE, get WHEEL() { return WHEEL; }, get slotState() { return slotState; }, get drawWheel() { return drawWheel; }, get wheel() { return wheel; }, get openWheel() { return openWheel; }, get closeWheel() { return closeWheel; }, get player() { return player; }, get car() { return car; }, get loot() { return loot; }, set loot(v) { loot = v; }, get hasBag() { return hasBag; }, set hasBag(v) { hasBag = v; }, get robberyDone() { return robberyDone; }, set robberyDone(v) { robberyDone = v; }, inHideout, openUI, $, renderer, scene, camera };
+if (location.search.includes('debug')) window.__hc = { get rl() { return rl; }, openWardrobe: () => openWardrobe(), set timeScale(v) { timeScale = v; }, get lockerDoor() { return lockerDoor; }, openCase, openInv, invPut, invHas, enterCar, get npcs() { return npcs; }, wallGun, get CABIN() { return CABIN; }, set camYaw(v) { camYaw = v; }, set camPitch(v) { camPitch = v; }, get bagOnTable() { return bagOnTable; }, get uiEl() { return uiEl; }, closeUI, openShop, renderShop, depositLoot, canBankNow, SAVE, get WHEEL() { return WHEEL; }, get slotState() { return slotState; }, get drawWheel() { return drawWheel; }, get wheel() { return wheel; }, get openWheel() { return openWheel; }, get closeWheel() { return closeWheel; }, get player() { return player; }, get car() { return car; }, get loot() { return loot; }, set loot(v) { loot = v; }, get hasBag() { return hasBag; }, set hasBag(v) { hasBag = v; }, get robberyDone() { return robberyDone; }, set robberyDone(v) { robberyDone = v; }, inHideout, openUI, $, renderer, scene, camera };
 // ---------- gun board workshop: customize and upgrade owned guns ----------
 let benchGun = 'pistol';
 const SLOT_LABEL = { muzzle: 'MUZZLE', optic: 'OPTIC', under: 'UNDERBARREL', mag: 'CAPACITY', action: 'INTERNALS' };
@@ -4069,7 +4186,7 @@ function renderWorkbench() {
     + `<div class="body"><div class="bench"><div class="stage">${benchSvg(w)}</div><div class="state">Status: <b>${atTxt}</b></div><div class="stats">${stats}</div>`
     + `<div class="acts"><button class="buy" data-wact="grab"${canGrab ? '' : ' disabled'}>${at === 'wall' ? 'Take down' : 'Hang on wall'}</button><button class="buy" data-wact="ammo">Restock ammo</button></div></div>`
     + `<div class="mods">${cards}</div></div>`
-    + `<div class="foot"><span>Attachments update your gun &amp; wall display immediately · bought once, swap anytime</span><span><b>E</b>, <b>B</b> or <b>Esc</b> close</span></div></div>`;
+    + `<div class="foot"><span>Attachments update your gun &amp; wall display immediately · bought once, swap anytime</span><span><b>E</b> or <b>Esc</b> close</span></div></div>`;
 }
 function toggleGunMod(id) {
   const w = benchGun, m = GUN_MODS[w].find(x => x.id === id);
@@ -4168,13 +4285,15 @@ $('blackjack').addEventListener('click', e => {
 });
 function openBlackjack() { renderBlackjack(); openUI($('blackjack')); }
 function renderWardrobe() {
+  const masks = '<h2>MASKS</h2>' + MASKS.filter(m => SAVE.masks.includes(m.id)).map(m => `<div class="item${SAVE.mask === m.id ? ' on' : ''}">${swatch(m.color)}<div class="nm">${m.name}<small>${SAVE.mask === m.id ? 'Wearing' : 'In your locker'}</small></div>`
+    + (SAVE.mask === m.id ? '' : `<button class="buy" data-mask="${m.id}">Wear</button>`) + '</div>').join('');
   $('wardrobe').innerHTML = '<div class="screen"><h1>LOCKER</h1><h2>OUTFITS</h2>' + OUTFITS.map(o => {
     const own = SAVE.outfits.includes(o.id), on = SAVE.outfit === o.id;
     return `<div class="item${on ? ' on' : ''}">${swatch(o.look.jacket, o.look.pants)}<div class="nm">${o.name}<small>${on ? 'Wearing' : own ? 'In your locker' : 'Sold on the computer · $' + o.price.toLocaleString()}</small></div>`
       + (own && !on ? `<button class="buy" data-wear="${o.id}">Wear</button>` : '') + '</div>';
-  }).join('') + '<div class="keys"><b>E</b> or <b>Esc</b> close</div></div>';
+  }).join('') + masks + '<div class="keys"><b>E</b> or <b>Esc</b> close</div></div>';
 }
-$('wardrobe').addEventListener('click', e => { const b = e.target.closest('[data-wear]'); if (b) { wearOutfit(b.dataset.wear); SFX.zip(player.root.position); renderWardrobe(); } });
+$('wardrobe').addEventListener('click', e => { const b = e.target.closest('[data-wear]'), m = e.target.closest('[data-mask]'); if (b) wearOutfit(b.dataset.wear); else if (m) wearMask(m.dataset.mask); else return; SFX.zip(player.root.position); renderWardrobe(); });
 // the chat: Enter (or /) to type, Enter to send. Commands start with '/': /cheat opens the cheats
 const chatLines = [], esc = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 function drawChat() { const open = uiEl === $('chatBox'), now = performance.now(); $('chat').innerHTML = chatLines.filter(l => open || now - l.t < 10000).map(l => `<div>${l.html}</div>`).join(''); }
@@ -4207,13 +4326,55 @@ LOAD.note('Warming up the renderer…'); LOAD.finish();
 await new Promise(r => setTimeout(r, 40)); // let the loading screen paint its last state
 try { renderer.compile(scene, camera); } catch (e) { console.warn('Renderer warm-up skipped:', e); }
 const startEl = document.getElementById('start');
-startEl.innerHTML = '<div class="title">HEIST CITY</div><div class="tag" id="mTag"></div><div class="btns"><button id="bPlay">Play</button><button id="bSet">Settings</button><button id="bCtl">Controls</button><button id="bNew" style="display:none">Restart the night</button></div>'
-  + '<div id="controls" class="panel">' + $('hud').innerHTML + '</div>'
-  + '<div id="settings" class="panel"><b>Settings</b><label><input type="checkbox" id="setTex"> Textures</label><label><input type="checkbox" id="setNight"> Night</label><label><input type="checkbox" id="setLow"> Chromebook graphics <i>faster</i></label>'
+clearInterval(window.__ldTips); startEl.classList.remove('loading'); document.body.classList.add('inMenu');
+startEl.innerHTML = '<div class="mn"><div class="mnTitle">HEIST CITY</div><div class="mnTag" id="mTag"></div><div class="mnStats" id="mStats"></div>'
+  + '<div class="btns"><button id="bPlay">Play</button><button id="bNew" style="display:none">Restart the night</button><button id="bSet">Settings</button><button id="bCtl">Controls</button></div>'
+  + '<div class="mnTip"><small>TIP</small><span id="mTip"></span></div><div class="mnFoot">Click <b>Play</b> to start · <b>Esc</b> pauses</div></div><div class="side">'
+  + '<div id="controls" class="panel"><h2>CONTROLS</h2><div id="ctlBody"></div></div>'
+  + '<div id="settings" class="panel"><h2>SETTINGS</h2><label><input type="checkbox" id="setTex"> Textures</label><label><input type="checkbox" id="setNight"> Night</label><label><input type="checkbox" id="setLow"> Chromebook graphics <i>faster</i></label>'
   + '<label>Characters <select id="setStyle"><option value="lowpoly">Low-poly</option><option value="real">Realistic</option>'
   + '<option value="cartoon">Cartoon</option><option value="comic">Comic (inked)</option></select> <i>reloads</i></label>'
-  + '<label><input type="checkbox" id="setNoFace"> No faces <i>reloads</i></label></div>';
+  + '<label><input type="checkbox" id="setNoFace"> No faces <i>reloads</i></label></div></div>';
 document.getElementById('settings').onclick = e => e.stopPropagation(); // changing a setting doesn't start the game
+// the Controls panel: click a key, press the new one (Esc cancels). Taking a key another action uses swaps the two
+SETTINGS.binds ??= {}; applyBinds(SETTINGS.binds);
+const bound = d => SETTINGS.binds[d] ?? d;
+let rebinding = null;
+const FIXED_KEYS = [['Mouse', 'Look'], ['LMB / RMB', 'Shoot / aim · holstered: knock down / kill'], ['1 – 9', 'Weapon wheel slots'], ['Tab (hold)', 'Weapon wheel'], ['Enter or /', 'Chat'], ['Esc', 'Pause']];
+function drawControls() {
+  $('ctlBody').innerHTML = '<h3>KEYS · CLICK ONE TO CHANGE IT</h3>' + BINDABLE.map(([d, a]) => `<div class="k"><span>${a}</span><button class="kb${rebinding === d ? ' on' : ''}${bound(d) !== d ? ' moved' : ''}" data-bind="${d}">${rebinding === d ? 'Press a key…' : keyName(bound(d))}</button></div>`).join('')
+    + '<h3>FIXED</h3>' + FIXED_KEYS.map(([k, a]) => `<div class="k"><span>${a}</span><b>${k}</b></div>`).join('')
+    + '<button class="kbReset" data-reset>Reset to defaults</button>';
+}
+function setBind(d, c) {
+  const other = BINDABLE.find(([o]) => o !== d && bound(o) === c)?.[0];
+  if (other) SETTINGS.binds[other] = bound(d); // swap
+  SETTINGS.binds[d] = c;
+  for (const k of Object.keys(SETTINGS.binds)) if (SETTINGS.binds[k] === k) delete SETTINGS.binds[k];
+  applyBinds(SETTINGS.binds); saveSettings(); for (const k in keys) keys[k] = false; rekey(document.body);
+}
+$('controls').onclick = e => {
+  e.stopPropagation();
+  const b = e.target.closest('[data-bind]'); if (b) { rebinding = rebinding === b.dataset.bind ? null : b.dataset.bind; drawControls(); return; }
+  if (e.target.closest('[data-reset]')) { SETTINGS.binds = {}; rebinding = null; applyBinds({}); saveSettings(); drawControls(); rekey(document.body); }
+};
+addEventListener('keydown', e => { // while picking a key, the key press goes here and nowhere else
+  if (!rebinding) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  if (e.code !== 'Escape' && !RESERVED.has(e.code)) setBind(rebinding, e.code);
+  rebinding = null; drawControls();
+}, true);
+drawControls();
+// on-screen key hints (<b>E</b>, <b>Hold E</b>) show the key you bound instead (each remembers what it said first, in data-k)
+function rekey(root) {
+  for (const b of root.querySelectorAll ? root.querySelectorAll('b') : []) {
+    if (b.closest('#controls')) continue;
+    const m = (b.dataset.k ??= b.textContent).match(/^(Hold )?(W|A|S|D|E|F|R|Q|M|V|H|G|Space|Shift)$/); if (!m) continue;
+    const d = m[2] === 'Shift' ? 'ShiftLeft' : m[2] === 'Space' ? 'Space' : 'Key' + m[2], t = (m[1] ?? '') + keyName(bound(d));
+    if (b.textContent !== t) b.textContent = t;
+  }
+}
+new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) { if (n.tagName === 'B') rekey(n.parentNode); else rekey(n); } }).observe(document.body, { childList: true, subtree: true }); rekey(document.body);
 const texBox = document.getElementById('setTex'); texBox.checked = SETTINGS.textures;
 texBox.onchange = () => { SETTINGS.textures = texBox.checked; saveSettings(); setTextures(SETTINGS.textures); };
 const styleSel = document.getElementById('setStyle'); styleSel.value = SETTINGS.style;
@@ -4236,19 +4397,23 @@ NIGHT.set(SETTINGS.night);
 setLowGfx(!!SETTINGS.low);
 // where mouse lock is blocked (some embedded browsers), fall back to dragging to look
 let playing = false;
-const menuTag = () => $('mTag').textContent = (started ? 'Paused' : 'Night shift') + (SAVE.cash ? ` · bank $${SAVE.cash.toLocaleString()}` : '');
+const menuTag = () => {
+  $('mTag').textContent = started ? 'Paused' : 'Night shift';
+  $('mStats').innerHTML = `<div>Bank<b>$${SAVE.cash.toLocaleString()}</b></div><div>Stash<b>$${SAVE.stash.toLocaleString()}</b></div><div>Jobs done<b>${SAVE.jobs}</b></div>`;
+  $('mTip').textContent = HINTS[Math.floor(Math.random() * HINTS.length)];
+};
 let started = false;
 menuTag();
-const panel = id => { for (const p of ['settings', 'controls']) $(p).classList.toggle('show', p === id && !$(p).classList.contains('show')); };
+const panel = id => { for (const p of ['settings', 'controls']) $(p).classList.toggle('show', p === id && !$(p).classList.contains('show')); $('bSet').classList.toggle('on', $('settings').classList.contains('show')); $('bCtl').classList.toggle('on', $('controls').classList.contains('show')); };
 $('bSet').onclick = () => panel('settings'); $('bCtl').onclick = () => panel('controls');
 $('bNew').onclick = () => location.reload();
 $('bPlay').onclick = () => {
-  playing = started = true; startEl.style.display = 'none'; audio()?.resume(); panel(null);
+  playing = started = true; startEl.style.display = 'none'; document.body.classList.remove('inMenu'); audio()?.resume(); panel(null);
   renderer.domElement.requestPointerLock()?.catch?.(() => {});
 };
 document.addEventListener('pointerlockchange', () => {
   if (document.pointerLockElement || uiEl) return; // (a panel lets the mouse go on purpose)
-  playing = false; startEl.style.display = 'flex'; $('bPlay').textContent = 'Resume'; $('bNew').style.display = ''; menuTag();
+  playing = false; startEl.style.display = 'flex'; document.body.classList.add('inMenu'); $('bPlay').textContent = 'Resume'; $('bNew').style.display = ''; menuTag();
 });
 let activeJob = null, boardOpen = false, uiEl = null, camSave = null, selJob = null;
 // a panel (the map, the shop, the locker): it frees the mouse to click, and E / M / Esc closes it
@@ -4492,9 +4657,30 @@ syncStash();
 // gear you own hangs on the gear wall: the drill, spare duffels
 const EQUIP = [{ id: 'drill', name: 'Drill', price: 2500, sub: 'Cordless, heavy duty. For locked doors on later jobs.' }, { id: 'duffel', name: 'Duffel bag', price: 350, max: Infinity, sub: 'A spare duffel. Wear it from the inventory.' }];
 const eqOwned = id => id === 'drill' ? +!!SAVE.equip.drill : SAVE.equip.duffels;
-function makeDrill() { // body, yellow grip, battery, chuck
-  return new THREE.Mesh(mergeGeometries([G(new RoundedBoxGeometry(0.3, 0.1, 0.09, 2, 0.02).translate(0, 0.16, 0), 0x202327), G(new RoundedBoxGeometry(0.08, 0.22, 0.08, 2, 0.015).translate(-0.05, 0, 0), 0xd9b43c),
-    G(new RoundedBoxGeometry(0.13, 0.08, 0.11, 2, 0.015).translate(-0.05, -0.14, 0), 0x202327), G(new THREE.CylinderGeometry(0.013, 0.013, 0.13, 6).rotateZ(Math.PI / 2).translate(0.21, 0.16, 0), 0x8f969d)]), MAT);
+let DRILL_GEO = null;
+function makeDrill() { // a cordless drill, chuck toward +x (the code-built one is the fallback if drill.glb is missing)
+  if (DRILL_GLB) return new THREE.Mesh(DRILL_GEO ??= merge(glbParts(DRILL_GLB.scene, 'drill')), BAG_MAT);
+  const RB = (w, h, d, r, x, y, z, c, rz = 0) => G(new RoundedBoxGeometry(w, h, d, 2, r).rotateZ(rz).translate(x, y, z), c);
+  const CX = (r0, r1, len, x, y, c, seg = 14) => G(new THREE.CylinderGeometry(r1, r0, len, seg).rotateZ(-Math.PI / 2).translate(x, y, 0), c); // along x: r0 at the back, r1 at the front
+  const body = 0x25272b, yel = 0x4d5538, metal = 0x6a6d72, rub = 0x151619, parts = [
+    RB(0.19, 0.105, 0.085, 0.035, -0.02, 0.165, 0, body),                                       // the motor body
+    G(new THREE.SphereGeometry(0.052, 14, 10).scale(0.55, 1, 0.82).translate(-0.11, 0.165, 0), body), // its rounded back
+    RB(0.07, 0.112, 0.088, 0.03, -0.035, 0.165, 0, yel),                                         // a yellow band round the middle
+    CX(0.046, 0.04, 0.05, 0.1, 0.165, 0x34383d),                                                 // the gear housing
+    CX(0.04, 0.04, 0.012, 0.13, 0.165, yel),                                                     // the torque ring
+    CX(0.03, 0.025, 0.05, 0.16, 0.165, rub), CX(0.025, 0.012, 0.02, 0.195, 0.165, metal),        // the chuck, its jaws
+    CX(0.0045, 0.0045, 0.075, 0.24, 0.165, metal, 6), CX(0.0045, 0, 0.012, 0.283, 0.165, metal, 6), // the bit and its point
+    RB(0.062, 0.2, 0.068, 0.025, -0.04, 0.03, 0, rub, 0.22),                                     // the grip, leaning back
+    RB(0.03, 0.17, 0.072, 0.012, -0.065, 0.03, 0, yel, 0.22),                                    // yellow over the back of the grip
+    RB(0.022, 0.042, 0.03, 0.008, 0.004, 0.09, 0, 0x2b2e33, 0.22),                               // the trigger
+    G(new THREE.BoxGeometry(0.012, 0.016, 0.09).translate(-0.02, 0.215, 0), 0x2b2e33),           // the forward / reverse switch
+    RB(0.13, 0.03, 0.095, 0.01, -0.055, -0.08, 0, yel),                                          // the foot
+    RB(0.15, 0.075, 0.1, 0.02, -0.055, -0.13, 0, body),                                          // the battery
+    G(new THREE.BoxGeometry(0.152, 0.008, 0.102).translate(-0.055, -0.152, 0), yel),             // a stripe on it
+    RB(0.025, 0.012, 0.04, 0.004, 0.02, -0.1, 0, rub),                                           // its release button
+  ];
+  for (let k = 0; k < 4; k++) parts.push(G(new THREE.BoxGeometry(0.005, 0.05, 0.09).translate(-0.095 + k * 0.011, 0.168, 0), 0x0b0c0d)); // vents in the sides
+  return new THREE.Mesh(mergeGeometries(parts), MAT);
 }
 const gearDrill = makeDrill(); gearDrill.position.set(GEAR_HOOKS[0][0], GEAR_HOOKS[0][1] - 0.2, -61.42); scene.add(gearDrill);
 const gearBags = GEAR_HOOKS.slice(1).map(([x, y]) => { const m = new THREE.Mesh(BAG_GEO, car.bag.material); m.position.set(x, y - 0.12 - BAG_GEO.boundingBox.max.y, -61.33 - BAG_GEO.boundingBox.max.z); scene.add(m); return m; });
@@ -4590,7 +4776,7 @@ $('inv').addEventListener('dragend', () => { invDrag = null; $('inv').querySelec
 $('inv').addEventListener('drop', e => { const s = e.target.closest('.slot[data-c]'); if (!s || !invDrag) return; e.preventDefault(); const d = invDrag; invDrag = null; invDo(d.id, d.from, s.dataset.c, s.dataset.i); });
 $('inv').addEventListener('dblclick', e => { const im = e.target.closest('img[data-id]'); if (!im) return; const from = im.parentElement.dataset.c; invDo(im.dataset.id, from, invQuick(im.dataset.id, from)); });
 // you, in the inventory: the real player drawn by a second renderer from the front, the head turned toward the mouse
-const INVC = { W: 200, H: 300, mx: innerWidth / 2, my: innerHeight / 2 };
+const INVC = { W: 200, H: 300, mx: innerWidth / 2, my: innerHeight / 2, ray: new THREE.Raycaster(), ndc: new THREE.Vector2() };
 try {
   INVC.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   INVC.renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); INVC.renderer.setSize(INVC.W, INVC.H);
@@ -4606,13 +4792,17 @@ function drawInvChar() {
   const fw = tv.set(0, 0, 1).applyQuaternion(r.quaternion).setY(0).normalize(), side = V(-fw.z, 0, fw.x);
   cam.position.copy(r.position).addScaledVector(fw, 3.7); cam.position.y += 1.0; cam.lookAt(r.position.x, r.position.y + 0.86, r.position.z);
   INVC.key.position.copy(cam.position).addScaledVector(side, 1.5).y += 2; INVC.key.target.position.copy(r.position);
-  const rc = INVC.renderer.domElement.getBoundingClientRect(); // the mouse, from the face: turn toward it
-  hr.y = hy - clamp((INVC.mx - rc.left - rc.width / 2) / 320, -1, 1) * 0.85;
-  hr.x = hx + clamp((INVC.my - rc.top - rc.height * 0.16) / 320, -1, 1) * 0.5;
+  // look at the mouse: its ray from this camera meets an upright plane 1.6 m in front of the face; the head (and a bit of the chest) turn to that point
+  const rc = INVC.renderer.domElement.getBoundingClientRect(), cr = P.chest.pivot.rotation, cy = cr.y;
+  cam.updateMatrixWorld(); r.updateMatrixWorld(true);
+  INVC.ray.setFromCamera(INVC.ndc.set((INVC.mx - rc.left) / rc.width * 2 - 1, -((INVC.my - rc.top) / rc.height * 2 - 1)), cam);
+  const head = P.head.pivot.getWorldPosition(V()), d = r.worldToLocal(INVC.ray.ray.at(cam.position.distanceTo(head) - 1.6, V())).sub(r.worldToLocal(head.clone()));
+  const yaw = clamp(Math.atan2(d.x, d.z), -1.1, 1.1), pitch = clamp(-Math.atan2(d.y, Math.hypot(d.x, d.z)), -0.6, 0.6);
+  cr.y = cy + yaw * 0.3; hr.y = hy + yaw * 0.7; hr.x = hx + pitch;
   const shown = Object.values(guns).filter(g => g.visible).map(g => [g, g.parent]);
   P.head.g.visible = true; INVC.scene.add(r); for (const [g] of shown) INVC.scene.add(g);
   INVC.renderer.render(INVC.scene, cam);
-  par.add(r); for (const [g, p] of shown) p.add(g); P.head.g.visible = hv; hr.x = hx; hr.y = hy;
+  par.add(r); for (const [g, p] of shown) p.add(g); P.head.g.visible = hv; hr.x = hx; hr.y = hy; cr.y = cy;
 }
 function bagToTable() { // the duffel goes down on the table: its cash becomes the stash, guns in it go back on the gun wall
   hasBag = false; bagOnTable = tableBag.visible = true; backBag.visible = false; SFX.zip(player.root.position);
@@ -4896,6 +5086,11 @@ function updatePlayer(dt) {
 }
 
 const camTarget = V(), EYE = new THREE.Vector3(0, 0.17, 0.06); // eye, in the head's frame (head pivot = the neck)
+let menuT = 0;
+function menuCam(dt) { // behind the main menu: a slow circle round the gas station at night
+  menuT += dt; const a = 2.4 + menuT * 0.035;
+  camera.position.set(-25 + Math.sin(a) * 30, 9, 110 + Math.cos(a) * 30); camera.lookAt(-25, 1.5, 110);
+}
 function updateCamera(dt) {
   // driving without touching the mouse: swing the view back behind the car
   if (inCar && performance.now() - lastLook > 1500 && Math.abs(vc.currentVehicleSpeed()) > 2) {
@@ -5018,7 +5213,7 @@ function frame(fixedDt) {
   blobs.instanceMatrix.needsUpdate = true;
   updateGun(dt); swingBag(dt); updateBrass(dt); updateSound(dt); updateBlood(dt);
   for (const c of chars) c.applyBlend(dt);
-  updateCamera(dt);
+  updateCamera(dt); if (!started) menuCam(dt);
   updateLaser();
   updateHeads(dt);
   sky.position.copy(camera.position);

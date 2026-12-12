@@ -1,5 +1,10 @@
 # Heist game roadmap (the big unattended run)
 
+
+## Style guide (keep to this)
+- The new UI is the look to match: the computer (shop, bank), the main menu and the loading screen. Flat translucent black, square corners, thin borders, condensed Bahnschrift type, blue accent (#2f62d6 / #6d9bff). No gradients, nothing that looks "AI-made".
+- The character models are the look to match for 3D: soft, rounded, low-poly shapes in muted matte colours. New props (gear, tools, bags) should sit next to the bodies and the duffel bag without looking out of place: no shiny, busy, high-contrast or toy-like colour schemes.
+
 ## Fix pass (2026-12-06, twentieth round)
 - Gas station: the far treeline stays well behind the store now (x 52+ along the lot), street trees keep 4 m clear of the lot, and a few trees line its edges instead.
 - Variety: five kinds of tree (round, oak, pine, poplar, birch) with their own sizes and shades, irregular gaps and setbacks, trees out back of some houses, bushes. Houses pick one or two storeys or a long ranch, the ridge along the street or a gable to the front (with an attic window), pitch, overhang, colours (more siding, brick, roof and door colours, each tinted a little), window size and spacing, shutters, a porch with posts and a roof, an attached garage with a panelled door, a driveway and maybe a bin, a picket fence or a hedge. Fire hydrants on the sidewalks. The treeline has gaps and pines.
@@ -335,6 +340,32 @@ I'll keep this one a surprise. It won't change anything that already exists; it'
 - Drag things between slots and grids; double-click sends one across. Things stay where you put them. Cash dropped in the case goes in the stash (that finishes the job, like F at the case). A bag dropped in the case takes what's inside in with it.
 - Duffels: no limit on buying. Wear a spare from the case, even while the car's bag is in the trunk, as long as that one's empty (the job's cash is in one bag at a time).
 - Gear goes to the road case. The gear wall shows what's in it, without the pegs.
+
+## Thirty-fifth round (done)
+- Loading screen: flat black, big title, a TIP box that changes every few seconds, the step it's on and a percentage over a thin blue bar.
+- Main menu: a panel on the left (title, bank / stash / jobs done, Play, Settings, Controls, a tip) over a slow camera circle round the gas station at night. The HUD hides behind it. Settings and Controls open as flat panels beside it; Controls is a sorted list.
+- Gun board: guns hang close to the board and rest on two long pegs with up-turned tips, placed under each gun's underside (pistol: front of the frame and the trigger guard; shotgun: fore-end and stock). Empty slots get the same pegs.
+- Gun workshop stays switched off (B says it's coming soon); nothing on screen points at it.
+
+## Thirty-sixth round (done)
+- Inventory character really looks at the mouse: the mouse's ray meets a plane in front of the face and the head (plus a bit of the chest) turns and tilts to that point, wherever the mouse is on screen.
+- New drill model: motor body with vents, gear housing, torque ring, chuck and bit, angled grip with trigger, battery pack.
+- Bank: deposit any amount of the stash (type it, or All), Enter deposits.
+- Cars: one of each model (Sedan, Sedan Sport, Armored van). Pick the colour from 7 swatches before buying; owned cars can be resprayed free. Old colour-variant cars fold into their model (duplicates refunded).
+- Clothing: only Classic and All black. Masks are their own shop tab and locker section, worn with any outfit: White and Smoke grey free, Bone, Red, Blue, Gold to buy. Removed outfits are refunded.
+- Garage bays: the grey wheel stops are gone.
+
+## Thirty-seventh round (done)
+- Style guide written at the top of this file: match the computer / menu UI and the character models.
+- Drill remade in Blender (models/drill_blend.py -> models/drill.glb) to sit with the duffel and the people: matte charcoal, soft rounded shapes, one muted olive band, a single smooth waisted grip. The code-built drill is only the fallback, in the same colours.
+- Custom keybinds: Controls (main menu) lists the 14 rebindable actions; click one, press a key (Esc cancels). Taking a key another action uses swaps them. Saved with the settings; Reset to defaults. On-screen key hints (prompts, hints, panel footers) show your keys. Mouse buttons, 1-9, Tab, Enter, / and Esc stay fixed.
+
+## Thirty-eighth round (done)
+- Van remade in Blender (models/van_blend.py -> models/van.glb): one solid boxy body (side profile pushed across the width, with the cab, cargo room, door opening, windows and wheel arches cut out), crisp small chamfers instead of rounded blocks, muted grey. No mirrors (never on any vehicle). The inside (floor, liners, seats, rack, shelves) is still code.
+- Rear door: fills its opening now (1.84 m, was 1.66 with a gap above), body-coloured outside with ribs and a handle, tread plate inside. Opens and shuts over 1.8 s, eased, landing as a ramp on the floor; latch, hinge groan and a heavy clang at the end.
+- The van parks 0.75 m further out from the wall.
+- Parked sedans no longer have a steering wheel floating outside them (it copied the van's wheel spot while you drove the van).
+- Main menu panel narrower (300 px).
 
 ## Ideas I'm also considering (only if you say yes)
 - Masks on and off, with civilians reacting differently when you're masked.
