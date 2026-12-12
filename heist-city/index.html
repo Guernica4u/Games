@@ -297,6 +297,19 @@
   <div class="ldTip"><small>TIP</small><span id="ldTip"></span></div>
   <div class="ldRow"><span id="loadTxt">Waking up the city…</span><span id="loadPct">0%</span></div><div class="ldTrack"><i id="loadBar"></i></div></div></div>
 <script>
+// anything that fails while loading says why, instead of sitting at 0%
+{ const stuck = e => {
+    if (!document.getElementById('start').classList.contains('loading')) return;
+    const m = String(e?.reason?.message || e?.message || '');
+    document.getElementById('loadTxt').textContent =
+      location.protocol === 'file:' ? "Can't run from a file. Play at guernica4u.github.io/Games"
+      : /webgl/i.test(m) ? "Your browser's 3D graphics (WebGL) are off. Turn on hardware acceleration and reload."
+      : e?.target?.tagName === 'SCRIPT' || !m ? "Couldn't download the 3D engine (cdn.jsdelivr.net). An ad blocker or your network may be blocking it."
+      : "Couldn't load: " + m;
+  };
+  addEventListener('error', stuck, true); addEventListener('unhandledrejection', stuck);
+  setTimeout(() => { if (document.getElementById('loadPct').textContent === '0%') stuck(); }, 20000);
+  if (location.protocol === 'file:') stuck(); }
 window.HINTS = ["Point a gun at the clerk. They'll open the register.", "Hold E at the till to sweep the cash into your duffel.", "People who run away call the police. Be gone before they arrive.", "Bring the duffel home and drop its cash in the road case. Bank it on the computer.", "Press E with nothing nearby to open your inventory.", "Hold Q or Tab for the weapon wheel.", "F puts the gun in your hand into your bag.", "M opens the map and the job list.", "H switches the headlights on and off.", "Spare guns and gear go in the road case when the gun board is full.", "The hideout computer sells cars, guns, clothes and gear.", "Change outfits in the locker room behind the gun board.", "Press F at the gun board to restock ammo.", "Running slow? Turn on Chromebook graphics in Settings."];
 { let n = Math.floor(Math.random() * HINTS.length); const el = document.getElementById('ldTip'); el.textContent = HINTS[n];
   window.__ldTips = setInterval(() => { el.style.opacity = 0; setTimeout(() => { n = (n + 1) % HINTS.length; el.textContent = HINTS[n]; el.style.opacity = 1; }, 350); }, 4500); }
