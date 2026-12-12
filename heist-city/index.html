@@ -304,7 +304,7 @@
     document.getElementById('loadTxt').textContent =
       location.protocol === 'file:' ? "Can't run from a file. Play at guernica4u.github.io/Games"
       : /webgl/i.test(m) ? "Your browser's 3D graphics (WebGL) are off. Turn on hardware acceleration and reload."
-      : e?.target?.tagName === 'SCRIPT' || !m ? "Couldn't download the 3D engine (cdn.jsdelivr.net). An ad blocker or your network may be blocking it."
+      : e?.target?.tagName === 'SCRIPT' || !m ? "Couldn't download the 3D engine. Check your connection and reload."
       : "Couldn't load: " + m;
   };
   addEventListener('error', stuck, true); addEventListener('unhandledrejection', stuck);
@@ -320,9 +320,9 @@ window.HINTS = ["Point a gun at the clerk. They'll open the register.", "Hold E 
 
 <script type="importmap">
 { "imports": {
-  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
-  "rapier": "https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.14.0/+esm"
+  "three": "./lib/three/three.module.min.js",
+  "three/addons/": "./lib/three/addons/",
+  "rapier": "./lib/rapier/rapier.js"
 } }
 </script>
 <script type="module">
